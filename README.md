@@ -714,9 +714,9 @@ Database backup functionality is included. See the [Backup Guide](docs/BACKUP.md
 [opentelemetry-version]: https://img.shields.io/github/v/release/open-telemetry/opentelemetry-collector-contrib
 [opentelemetry-date]: https://img.shields.io/github/release-date/open-telemetry/opentelemetry-collector-contrib?display_date=published_at
 [opentelemetry-releases]: https://github.com/open-telemetry/opentelemetry-collector-contrib/releases
-[opentelemetry-cloud]: https://github.com/Fosten/docker-swarm-stacks/actions/workflows/cloud-deploy-open-telemetry.yml/badge.svg
+[opentelemetry-cloud]: https://github.com/Fosten/docker-swarm-stacks/actions/workflows/cloud-deploy-opentelemetry.yml/badge.svg
 [opentelemetry-cloud-workflow]: https://github.com/Fosten/docker-swarm-stacks/actions/workflows/cloud-deploy-opentelemetry.yml
-[opentelemetry-cloud-deploy-date]: https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fapi.github.com%2Frepos%2FFosten%2Fdocker-swarm-stacks%2Factions%2Fworkflows%2Fcloud-deploy-open-telemetry.yml%2Fruns%3Fstatus%3Dcompleted%26per_page%3D1&query=%24.workflow_runs%5B0%5D.run_started_at&label=&color=6F42C1
+[opentelemetry-cloud-deploy-date]: https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fapi.github.com%2Frepos%2FFosten%2Fdocker-swarm-stacks%2Factions%2Fworkflows%2Fcloud-deploy-opentelemetry.yml%2Fruns%3Fstatus%3Dcompleted%26per_page%3D1&query=%24.workflow_runs%5B0%5D.run_started_at&label=&color=6F42C1
 [opentelemetry-local]: https://github.com/Fosten/docker-swarm-stacks/actions/workflows/local-deploy-opentelemetry.yml/badge.svg
 [opentelemetry-local-workflow]: https://github.com/Fosten/docker-swarm-stacks/actions/workflows/local-deploy-opentelemetry.yml
 [opentelemetry-local-deploy-date]: https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fapi.github.com%2Frepos%2FFosten%2Fdocker-swarm-stacks%2Factions%2Fworkflows%2Flocal-deploy-opentelemetry.yml%2Fruns%3Fstatus%3Dcompleted%26per_page%3D1&query=%24.workflow_runs%5B0%5D.run_started_at&label=&color=yellow
