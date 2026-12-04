@@ -15,6 +15,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+- Add TinyTinyRSS [fosten]
 - Add Jellyfin [fosten]
 - Update Shields.io table with project badges, logos, and stack links [fosten] 
 - Add PG Backup [fosten]

@@ -1,0 +1,71 @@
+services:
+  tt-rss:
+    image: ghcr.io/tt-rss/tt-rss:latest
+    environment:
+      TTRSS_DB_TYPE: ${TTRSS_DB_TYPE:-pgsql}
+      TTRSS_DB_HOST: ${TTRSS_POSTGRES_HOST}
+      TTRSS_DB_PORT: ${TTRSS_POSTGRES_PORT}
+      TTRSS_DB_USER: ${TTRSS_POSTGRES_USER}
+      TTRSS_DB_NAME: ${TTRSS_POSTGRES_DB}
+      TTRSS_DB_PASS: ${TTRSS_POSTGRES_PASSWORD}
+      TTRSS_SELF_URL_PATH: http://${TTRSS_HOSTNAME}/
+      ADMIN_USER_PASS: ${TTRSS_ADMIN_PASSWORD}
+    volumes:
+      - ${HOME}/tt-rss/app:/var/www/html
+    networks:
+      - traefik-public
+    deploy:
+      replicas: 1
+      placement:
+        constraints:
+          - node.labels.type == ${STACK_PARAM}
+      labels:
+        - traefik.enable=false
+
+  tt-rss-web:
+    image: ghcr.io/tt-rss/tt-rss-web-nginx:latest
+    environment:
+      APP_UPSTREAM: tt-rss
+    volumes:
+      - ${HOME}/tt-rss/app:/var/www/html:ro
+    networks:
+      - traefik-public
+    deploy:
+      replicas: 1
+      placement:
+        constraints:
+          - node.labels.type == ${STACK_PARAM}
+      labels:
+        - traefik.enable=true
+        - traefik.docker.network=traefik-public
+        - traefik.http.routers.tt-rss.rule=Host(`${TTRSS_HOSTNAME}`)
+        - traefik.http.services.tt-rss.loadbalancer.server.port=80
+        - traefik.http.routers.tt-rss.entrypoints=${TRAEFIK_ENTRYPOINT}
+        - traefik.http.routers.tt-rss.tls=${TRAEFIK_TLS_ENABLED}
+        - traefik.http.routers.tt-rss.tls.certresolver=mydnschallenge
+
+  tt-rss-updater:
+    image: ghcr.io/tt-rss/tt-rss:latest
+    environment:
+      TTRSS_DB_TYPE: ${TTRSS_DB_TYPE:-pgsql}
+      TTRSS_DB_HOST: ${TTRSS_POSTGRES_HOST}
+      TTRSS_DB_PORT: ${TTRSS_POSTGRES_PORT}
+      TTRSS_DB_USER: ${TTRSS_POSTGRES_USER}
+      TTRSS_DB_NAME: ${TTRSS_POSTGRES_DB}
+      TTRSS_DB_PASS: ${TTRSS_POSTGRES_PASSWORD}
+    command: /opt/tt-rss/updater.sh
+    volumes:
+      - ${HOME}/tt-rss/app:/var/www/html
+    networks:
+      - traefik-public
+    deploy:
+      replicas: 1
+      placement:
+        constraints:
+          - node.labels.type == ${STACK_PARAM}
+      labels:
+        - traefik.enable=false
+
+networks:
+  traefik-public:
+    external: true
