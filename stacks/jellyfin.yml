@@ -1,0 +1,27 @@
+services:
+  jellyfin:
+    image: jellyfin/jellyfin:12
+    environment:
+      TZ: America/New_York
+    networks:
+      - traefik-public
+    volumes:
+      - ${HOME}/jellyfin/config:/config
+      - ${HOME}/jellyfin/cache:/cache
+      - ${HOME}/jellyfin/media:/media:ro
+    deploy:
+      replicas: 1
+      placement:
+        constraints:
+          - node.labels.type == ${STACK_PARAM}
+      labels:
+        - traefik.enable=true
+        - traefik.http.routers.jellyfin.rule=Host(`${JELLYFIN_HOSTNAME}`)
+        - traefik.http.services.jellyfin.loadbalancer.server.port=8096
+        - traefik.http.routers.jellyfin.entrypoints=${TRAEFIK_ENTRYPOINT}
+        - traefik.http.routers.jellyfin.tls=${TRAEFIK_TLS_ENABLED}
+        - traefik.http.routers.jellyfin.tls.certresolver=mydnschallenge
+
+networks:
+  traefik-public:
+    external: true
