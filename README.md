@@ -16,7 +16,7 @@ Database backup functionality is included. See the [Backup Guide](docs/BACKUP.md
 
 | Project | Image | Tag | GitHub Version | Deployment | Database |
 |:---:|:---:|:---:|:---:|:---:|:---:|
-| [![Actual Budget][actual-logo]][actual-stack] | [![Image][actual-image]][actual-repo] | [![Tag][actual-tag]][actual-tags] | [![Version][actual-version]][actual-releases]<br>[![Release date][actual-date]][actual-releases] | [![Cloud][actual-cloud]][actual-workflow]<br>[![Deploy Date][actual-cloud-deploy-date]][actual-workflow] | ➖ |
+| [![Actual Budget][actual-logo]][actual-stack] | [![Image][actual-image]][actual-repo] | [![Tag][actual-tag]][actual-tags] | [![Version][actual-version]][actual-releases]<br>[![Release date][actual-date]][actual-releases] | [![Cloud][actual-cloud]][actual-cloud-workflow]<br>[![Deploy Date][actual-cloud-deploy-date]][actual-cloud-workflow]<br>[![Local][actual-local]][actual-local-workflow]<br>[![Deploy Date][actual-local-deploy-date]][actual-local-workflow] | ➖ |
 | [![Apprise][apprise-logo]][apprise-stack] | [![Image][apprise-image]][apprise-repo] | [![Tag][apprise-tag]][apprise-tags] | [![Version][apprise-version]][apprise-releases]<br>[![Release date][apprise-date]][apprise-releases] | [![Cloud][apprise-cloud]][apprise-workflow]<br>[![Deploy Date][apprise-cloud-deploy-date]][apprise-workflow] | ➖ |
 | [![Audiobookshelf][audiobookshelf-logo]][audiobookshelf-stack] | [![Image][audiobookshelf-image]][audiobookshelf-repo] | [![Tag][audiobookshelf-tag]][audiobookshelf-tags] | [![Version][audiobookshelf-version]][audiobookshelf-releases]<br>[![Release date][audiobookshelf-date]][audiobookshelf-releases] | [![Local][audiobookshelf-local]][audiobookshelf-workflow]<br>[![Deploy Date][audiobookshelf-local-deploy-date]][audiobookshelf-workflow] | ➖ |
 | [![Calibre-Web][calibre-web-logo]][calibre-web-stack] | [![Image][calibre-web-image]][calibre-web-repo] | [![Tag][calibre-web-tag]][calibre-web-tags] | [![Version][calibre-web-version]][calibre-web-releases]<br>[![Release date][calibre-web-date]][calibre-web-releases] | [![Local][calibre-web-local]][calibre-web-workflow]<br>[![Deploy Date][calibre-web-local-deploy-date]][calibre-web-workflow] | ➖ |
@@ -86,8 +86,11 @@ Database backup functionality is included. See the [Backup Guide](docs/BACKUP.md
 [actual-date]: https://img.shields.io/github/release-date/actualbudget/actual?display_date=published_at
 [actual-releases]: https://github.com/actualbudget/actual/releases
 [actual-cloud]: https://github.com/Fosten/docker-swarm-stacks/actions/workflows/cloud-deploy-actualbudget.yml/badge.svg
-[actual-workflow]: https://github.com/Fosten/docker-swarm-stacks/actions/workflows/cloud-deploy-actualbudget.yml
+[actual-cloud-workflow]: https://github.com/Fosten/docker-swarm-stacks/actions/workflows/cloud-deploy-actualbudget.yml
 [actual-cloud-deploy-date]: https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fapi.github.com%2Frepos%2FFosten%2Fdocker-swarm-stacks%2Factions%2Fworkflows%2Fcloud-deploy-actualbudget.yml%2Fruns%3Fstatus%3Dcompleted%26per_page%3D1&query=%24.workflow_runs%5B0%5D.run_started_at&label=&color=6F42C1
+[actual-local]: https://github.com/Fosten/docker-swarm-stacks/actions/workflows/local-deploy-actualbudget.yml/badge.svg
+[actual-local-workflow]: https://github.com/Fosten/docker-swarm-stacks/actions/workflows/local-deploy-actualbudget.yml
+[actual-local-deploy-date]: https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fapi.github.com%2Frepos%2FFosten%2Fdocker-swarm-stacks%2Factions%2Fworkflows%2Flocal-deploy-actualbudget.yml%2Fruns%3Fstatus%3Dcompleted%26per_page%3D1&query=%24.workflow_runs%5B0%5D.run_started_at&label=&color=6F42C1
 
 <!-- ALPINE -->
 [alpine-image]: https://img.shields.io/badge/dynamic/regex?url=https%3A%2F%2Fraw.githubusercontent.com%2FFosten%2Fdocker-swarm-stacks%2Fmain%2Fstacks%2Fethercalc.yml&search=%28%3Fm%29%5E%20%20ethercalc-indexer%3A%5B%5Cs%5CS%5D%2A%3F%5Cn%20%20%20%20image%3A%20%28%5B%5E%3A%5Cn%5D%2B%29%3A%5B%5E%5Cn%5D%2B&replace=%241&label=&color=blue&style=flat-square
