@@ -13,6 +13,13 @@ services:
       FORGEJO__database__NAME: ${FORGEJO_POSTGRES_DB}
       FORGEJO__database__USER: ${FORGEJO_POSTGRES_USER}
       FORGEJO__database__PASSWD: ${FORGEJO_POSTGRES_PASSWORD}
+      FORGEJO__oauth2_client__ENABLE_AUTO_REGISTRATION: "true"
+      FORGEJO__oauth2_client__ACCOUNT_LINKING: login
+      FORGEJO__oauth2_client__USERNAME: preferred_username
+      FORGEJO__oauth2_client__OPENID_CONNECT_SCOPES: "email profile"
+      FORGEJO__service__DISABLE_REGISTRATION: "false"
+      FORGEJO__service__ALLOW_ONLY_EXTERNAL_REGISTRATION: "true"
+      FORGEJO__service__ALLOW_ONLY_INTERNAL_REGISTRATION: "false"
     volumes:
       - ${HOME}/forgejo:/data
       - /etc/localtime:/etc/localtime:ro

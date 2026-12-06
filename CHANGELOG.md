@@ -15,6 +15,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+- Configure Forgejo Keycloak settings [fosten]
 - Add PiHole [fosten]
 - Add TinyTinyRSS [fosten]
 - Add Jellyfin [fosten]
