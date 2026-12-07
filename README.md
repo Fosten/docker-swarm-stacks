@@ -91,7 +91,7 @@ Database backup functionality is included. See the [Backup Guide](docs/BACKUP.md
 [actual-cloud-deploy-date]: https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fapi.github.com%2Frepos%2FFosten%2Fdocker-swarm-stacks%2Factions%2Fworkflows%2Fcloud-deploy-actualbudget.yml%2Fruns%3Fstatus%3Dcompleted%26per_page%3D1&query=%24.workflow_runs%5B0%5D.run_started_at&label=&color=6F42C1
 [actual-local]: https://github.com/Fosten/docker-swarm-stacks/actions/workflows/local-deploy-actualbudget.yml/badge.svg
 [actual-local-workflow]: https://github.com/Fosten/docker-swarm-stacks/actions/workflows/local-deploy-actualbudget.yml
-[actual-local-deploy-date]: https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fapi.github.com%2Frepos%2FFosten%2Fdocker-swarm-stacks%2Factions%2Fworkflows%2Flocal-deploy-actualbudget.yml%2Fruns%3Fstatus%3Dcompleted%26per_page%3D1&query=%24.workflow_runs%5B0%5D.run_started_at&label=&color=6F42C1
+[actual-local-deploy-date]: https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fapi.github.com%2Frepos%2FFosten%2Fdocker-swarm-stacks%2Factions%2Fworkflows%2Flocal-deploy-actualbudget.yml%2Fruns%3Fstatus%3Dcompleted%26per_page%3D1&query=%24.workflow_runs%5B0%5D.run_started_at&label=&color=yellow
 
 <!-- ALPINE -->
 [alpine-image]: https://img.shields.io/badge/dynamic/regex?url=https%3A%2F%2Fraw.githubusercontent.com%2FFosten%2Fdocker-swarm-stacks%2Fmain%2Fstacks%2Fethercalc.yml&search=%28%3Fm%29%5E%20%20ethercalc-indexer%3A%5B%5Cs%5CS%5D%2A%3F%5Cn%20%20%20%20image%3A%20%28%5B%5E%3A%5Cn%5D%2B%29%3A%5B%5E%5Cn%5D%2B&replace=%241&label=&color=blue&style=flat-square
@@ -423,7 +423,7 @@ Database backup functionality is included. See the [Backup Guide](docs/BACKUP.md
 [jellyfin-releases]: https://github.com/jellyfin/jellyfin/releases
 [jellyfin-local]: https://github.com/Fosten/docker-swarm-stacks/actions/workflows/local-deploy-jellyfin.yml/badge.svg
 [jellyfin-workflow]: https://github.com/Fosten/docker-swarm-stacks/actions/workflows/local-deploy-jellyfin.yml
-[jellyfin-local-deploy-date]: https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fapi.github.com%2Frepos%2FFosten%2Fdocker-swarm-stacks%2Factions%2Fworkflows%2Flocal-deploy-jellyfin.yml%2Fruns%3Fstatus%3Dcompleted%26per_page%3D1&query=%24.workflow_runs%5B0%5D.run_started_at&label=&color=6F42C1
+[jellyfin-local-deploy-date]: https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fapi.github.com%2Frepos%2FFosten%2Fdocker-swarm-stacks%2Factions%2Fworkflows%2Flocal-deploy-jellyfin.yml%2Fruns%3Fstatus%3Dcompleted%26per_page%3D1&query=%24.workflow_runs%5B0%5D.run_started_at&label=&color=yellow
 
 <!-- JENKINS -->
 [jenkins-logo]: https://img.shields.io/badge/Jenkins-automation-coral?logo=jenkins&logoColor=white
@@ -599,7 +599,7 @@ Database backup functionality is included. See the [Backup Guide](docs/BACKUP.md
 [mumble-releases]: https://github.com/mumble-voip/mumble/releases
 [mumble-local]: https://github.com/Fosten/docker-swarm-stacks/actions/workflows/local-deploy-mumble.yml/badge.svg
 [mumble-local-workflow]: https://github.com/Fosten/docker-swarm-stacks/actions/workflows/local-deploy-mumble.yml
-[mumble-local-deploy-date]: https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fapi.github.com%2Frepos%2FFosten%2Fdocker-swarm-stacks%2Factions%2Fworkflows%2Flocal-deploy-mumble.yml%2Fruns%3Fstatus%3Dcompleted%26per_page%3D1&query=%24.workflow_runs%5B0%5D.run_started_at&label=&color=6F42C1
+[mumble-local-deploy-date]: https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fapi.github.com%2Frepos%2FFosten%2Fdocker-swarm-stacks%2Factions%2Fworkflows%2Flocal-deploy-mumble.yml%2Fruns%3Fstatus%3Dcompleted%26per_page%3D1&query=%24.workflow_runs%5B0%5D.run_started_at&label=&color=yellow
 
 <!-- N8N -->
 [n8n-logo]: https://img.shields.io/badge/n8n-workflow_automation-coral?logo=n8n&logoColor=white
@@ -807,7 +807,7 @@ Database backup functionality is included. See the [Backup Guide](docs/BACKUP.md
 [pihole-releases]: https://github.com/pi-hole/docker-pi-hole/releases
 [pihole-local]: https://github.com/Fosten/docker-swarm-stacks/actions/workflows/local-deploy-pihole.yml/badge.svg
 [pihole-workflow]: https://github.com/Fosten/docker-swarm-stacks/actions/workflows/local-deploy-pihole.yml
-[pihole-local-deploy-date]: https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fapi.github.com%2Frepos%2FFosten%2Fdocker-swarm-stacks%2Factions%2Fworkflows%2Flocal-deploy-pihole.yml%2Fruns%3Fstatus%3Dcompleted%26per_page%3D1&query=%24.workflow_runs%5B0%5D.run_started_at&label=&color=6F42C1
+[pihole-local-deploy-date]: https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fapi.github.com%2Frepos%2FFosten%2Fdocker-swarm-stacks%2Factions%2Fworkflows%2Flocal-deploy-pihole.yml%2Fruns%3Fstatus%3Dcompleted%26per_page%3D1&query=%24.workflow_runs%5B0%5D.run_started_at&label=&color=yellow
 
 <!-- PORTAINER -->
 [portainer-logo]: https://img.shields.io/badge/Portainer-container_management-coral?logo=portainer&logoColor=white
@@ -1014,7 +1014,7 @@ Database backup functionality is included. See the [Backup Guide](docs/BACKUP.md
 [tt-rss-releases]: https://github.com/tt-rss/tt-rss/releases
 [tt-rss-local]: https://github.com/Fosten/docker-swarm-stacks/actions/workflows/local-deploy-tt-rss.yml/badge.svg
 [tt-rss-workflow]: https://github.com/Fosten/docker-swarm-stacks/actions/workflows/local-deploy-tt-rss.yml
-[tt-rss-local-deploy-date]: https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fapi.github.com%2Frepos%2FFosten%2Fdocker-swarm-stacks%2Factions%2Fworkflows%2Flocal-deploy-tt-rss.yml%2Fruns%3Fstatus%3Dcompleted%26per_page%3D1&query=%24.workflow_runs%5B0%5D.run_started_at&label=&color=6F42C1
+[tt-rss-local-deploy-date]: https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fapi.github.com%2Frepos%2FFosten%2Fdocker-swarm-stacks%2Factions%2Fworkflows%2Flocal-deploy-tt-rss.yml%2Fruns%3Fstatus%3Dcompleted%26per_page%3D1&query=%24.workflow_runs%5B0%5D.run_started_at&label=&color=yellow
 
 <!-- TRAEFIK -->
 [traefik-logo]: https://img.shields.io/badge/Traefik-reverse_proxy-coral?logo=traefik&logoColor=white
