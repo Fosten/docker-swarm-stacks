@@ -1,0 +1,25 @@
+services:
+  faster-whisper:
+    image: lscr.io/linuxserver/faster-whisper:latest
+    environment:
+      PUID: 1000
+      PGID: 1000
+      TZ: ${FASTER_WHISPER_TZ}
+      WHISPER_MODEL: ${FASTER_WHISPER_MODEL:-tiny}
+      WHISPER_LANG: ${FASTER_WHISPER_LANG:-en}
+      WHISPER_BEAM: ${FASTER_WHISPER_BEAM:-1}
+    networks:
+      - traefik-public
+    volumes:
+      - ${HOME}/faster-whisper/data:/config
+    deploy:
+      replicas: 1
+      placement:
+        constraints:
+          - node.labels.type == ${STACK_PARAM}
+      labels:
+        - traefik.enable=false
+
+networks:
+  traefik-public:
+    external: true

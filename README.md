@@ -25,6 +25,7 @@ Database backup functionality is included. See the [Backup Guide](docs/BACKUP.md
 | [![Etherpad][etherpad-logo]][etherpad-stack] | [![Image][etherpad-image]][etherpad-repo] | [![Tag][etherpad-tag]][etherpad-tags] | [![Version][etherpad-version]][etherpad-releases]<br>[![Release date][etherpad-date]][etherpad-releases] | [![Cloud][etherpad-cloud]][etherpad-cloud-workflow]<br>[![Deploy Date][etherpad-cloud-deploy-date]][etherpad-cloud-workflow]<br>[![Local][etherpad-local]][etherpad-local-workflow]<br>[![Deploy Date][etherpad-local-deploy-date]][etherpad-local-workflow] | [![PostgreSQL][postgresql-image]][postgresql-repo] |
 | [![Exim][exim-logo]][exim-stack] | [![Image][exim-image]][exim-repo] | [![Tag][exim-tag]][exim-tags] | ➖ | [![Cloud][exim-cloud]][exim-workflow]<br>[![Deploy Date][exim-cloud-deploy-date]][exim-workflow] | ➖ |
 | [![Fail2ban][fail2ban-logo]][fail2ban-stack] | [![Image][fail2ban-image]][fail2ban-repo] | [![Tag][fail2ban-tag]][fail2ban-tags] | [![Version][fail2ban-version]][fail2ban-releases]<br>[![Release date][fail2ban-date]][fail2ban-releases] | [![Cloud][fail2ban-cloud]][fail2ban-cloud-workflow]<br>[![Deploy Date][fail2ban-cloud-deploy-date]][fail2ban-cloud-workflow]<br>[![Local][fail2ban-local]][fail2ban-local-workflow]<br>[![Deploy Date][fail2ban-local-deploy-date]][fail2ban-local-workflow] | ➖ |
+| [![Faster-Whisper][faster-whisper-logo]][faster-whisper-stack] | [![Image][faster-whisper-image]][faster-whisper-repo] | [![Tag][faster-whisper-tag]][faster-whisper-tags] | [![Version][faster-whisper-version]][faster-whisper-releases]<br>[![Release date][faster-whisper-date]][faster-whisper-releases] | [![Local][faster-whisper-local]][faster-whisper-local-workflow]<br>[![Deploy Date][faster-whisper-local-deploy-date]][faster-whisper-local-workflow] | ➖ |
 | [![Focalboard][focalboard-logo]][focalboard-stack] | [![Image][focalboard-image]][focalboard-repo] | [![Tag][focalboard-tag]][focalboard-tags] | [![Version][focalboard-version]][focalboard-releases]<br>[![Release date][focalboard-date]][focalboard-releases] | [![Cloud][focalboard-cloud]][focalboard-cloud-workflow]<br>[![Deploy Date][focalboard-cloud-deploy-date]][focalboard-cloud-workflow] | [![PostgreSQL][postgresql-image]][postgresql-repo] |
 | [![Forgejo][forgejo-logo]][forgejo-stack] | [![Image][forgejo-image]][forgejo-repo] | [![Tag][forgejo-tag]][forgejo-tags] | [![Release][forgejo-release]][forgejo-releases] | [![Cloud][forgejo-cloud]][forgejo-workflow]<br>[![Deploy Date][forgejo-cloud-deploy-date]][forgejo-workflow] | [![PostgreSQL][postgresql-image]][postgresql-repo] |
 | [![GitLab][gitlab-logo]][gitlab-stack] | [![Image][gitlab-ce-image]][gitlab-ce-repo]<br>[![Image][gitlab-runner-image]][gitlab-runner-repo] | [![Tag][gitlab-ce-tag]][gitlab-ce-tags]<br>[![Tag][gitlab-runner-tag]][gitlab-runner-tags] | ➖<br>➖ | [![Cloud][gitlab-ce-cloud]][gitlab-ce-workflow]<br>[![Deploy Date][gitlab-cloud-deploy-date]][gitlab-ce-workflow] | [![PostgreSQL][postgresql-image]][postgresql-repo] |
@@ -219,6 +220,20 @@ Database backup functionality is included. See the [Backup Guide](docs/BACKUP.md
 [fail2ban-local]: https://github.com/Fosten/docker-swarm-stacks/actions/workflows/local-deploy-fail2ban.yml/badge.svg
 [fail2ban-local-workflow]: https://github.com/Fosten/docker-swarm-stacks/actions/workflows/local-deploy-fail2ban.yml
 [fail2ban-local-deploy-date]: https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fapi.github.com%2Frepos%2FFosten%2Fdocker-swarm-stacks%2Factions%2Fworkflows%2Flocal-deploy-fail2ban.yml%2Fruns%3Fstatus%3Dcompleted%26per_page%3D1&query=%24.workflow_runs%5B0%5D.run_started_at&label=&color=yellow
+
+<!-- FASTER-WHISPER -->
+[faster-whisper-logo]: https://img.shields.io/badge/Faster--Whisper-speech%20to%20text-coral?logo=openai&logoColor=white
+[faster-whisper-stack]: https://github.com/Fosten/docker-swarm-stacks/blob/main/stacks/faster-whisper.yml
+[faster-whisper-image]: https://img.shields.io/badge/dynamic/regex?url=https%3A%2F%2Fraw.githubusercontent.com%2FFosten%2Fdocker-swarm-stacks%2Fmain%2Fstacks%2Ffaster-whisper.yml&search=%28%3Fm%29%5E%20%20%20%20image%3A%20%28.%2B%29%3A%28%5B%5E%3A%20%5D%2B%29%24&replace=%241&label=&color=blue&style=flat-square
+[faster-whisper-repo]: https://hub.docker.com/r/linuxserver/faster-whisper
+[faster-whisper-tag]: https://img.shields.io/badge/dynamic/regex?url=https%3A%2F%2Fraw.githubusercontent.com%2FFosten%2Fdocker-swarm-stacks%2Fmain%2Fstacks%2Ffaster-whisper.yml&search=%28%3Fm%29%5E%20%20%20%20image%3A%20%28.%2B%29%3A%28%5B%5E%3A%20%5D%2B%29%24&replace=%242&label=&color=green&style=flat-square
+[faster-whisper-tags]: https://hub.docker.com/r/linuxserver/faster-whisper/tags
+[faster-whisper-version]: https://img.shields.io/github/v/release/linuxserver/docker-faster-whisper
+[faster-whisper-date]: https://img.shields.io/github/release-date/linuxserver/docker-faster-whisper?display_date=published_at
+[faster-whisper-releases]: https://github.com/linuxserver/docker-faster-whisper/releases
+[faster-whisper-local]: https://github.com/Fosten/docker-swarm-stacks/actions/workflows/local-deploy-faster-whisper.yml/badge.svg
+[faster-whisper-local-workflow]: https://github.com/Fosten/docker-swarm-stacks/actions/workflows/local-deploy-faster-whisper.yml
+[faster-whisper-local-deploy-date]: https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fapi.github.com%2Frepos%2FFosten%2Fdocker-swarm-stacks%2Factions%2Fworkflows%2Flocal-deploy-faster-whisper.yml%2Fruns%3Fstatus%3Dcompleted%26per_page%3D1&query=%24.workflow_runs%5B0%5D.run_started_at&label=&color=yellow
 
 <!-- FOCALBOARD -->
 [focalboard-logo]: https://img.shields.io/badge/Focalboard-project_management-coral?logo=focalboard&logoColor=white
@@ -585,7 +600,6 @@ Database backup functionality is included. See the [Backup Guide](docs/BACKUP.md
 [mongodb-repo]: https://hub.docker.com/_/mongo
 [mongodb-version]: https://img.shields.io/github/v/tag/mongodb/mongo
 [mongodb-releases]: https://github.com/n8n-io/n8n/tags
-
 
 <!-- MUMBLE -->
 [mumble-logo]: https://img.shields.io/badge/Mumble-voice%20chat-coral?logo=mumble&logoColor=white
