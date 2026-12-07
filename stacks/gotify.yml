@@ -1,5 +1,3 @@
-version: '3.9'
-
 services:
   gotify:
     image: gotify/server:3
@@ -21,6 +19,30 @@ services:
         - traefik.http.routers.gotify.entrypoints=${TRAEFIK_ENTRYPOINT}
         - traefik.http.routers.gotify.tls=${TRAEFIK_TLS_ENABLED}
         - traefik.http.routers.gotify.tls.certresolver=mydnschallenge
+
+  igotify:
+    image: ghcr.io/androidseb25/igotify-notification-assist:latest
+    networks:
+      - traefik-public
+    volumes:
+      - ${HOME}/gotify/igotify_data:/app/data
+    environment:
+      GOTIFY_REGISTRATION_URLS: "https://${GOTIFY_HOSTNAME}"
+      ENABLE_CONSOLE_LOG: "true"
+      ENABLE_SCALAR_UI: "true"
+      ENABLE_USER_UI: "true"
+    deploy:
+      replicas: 1
+      placement:
+        constraints:
+          - node.labels.type == ${STACK_PARAM}
+      labels:
+        - traefik.enable=true
+        - traefik.http.routers.igotify.rule=Host(`${IGOTIFY_HOSTNAME}`)
+        - traefik.http.services.igotify.loadbalancer.server.port=8080
+        - traefik.http.routers.igotify.entrypoints=${TRAEFIK_ENTRYPOINT}
+        - traefik.http.routers.igotify.tls=${TRAEFIK_TLS_ENABLED}
+        - traefik.http.routers.igotify.tls.certresolver=mydnschallenge
 
 networks:
   traefik-public:
