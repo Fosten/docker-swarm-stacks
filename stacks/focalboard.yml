@@ -1,12 +1,10 @@
-version: '3.9'
-
 services:
   focalboard:
     image: mattermost/focalboard:latest
     networks:
       - traefik-public
     environment:
-      FOCALBOARD_SERVERROOT: https://${FOCALBOARD_HOSTNAME}
+      FOCALBOARD_SERVERROOT: ${FOCALBOARD_PROTOCOL}://${FOCALBOARD_HOSTNAME}
       FOCALBOARD_DBTYPE: ${FOCALBOARD_DBTYPE}
       FOCALBOARD_DBCONFIG: ${FOCALBOARD_DBCONFIG}
       FOCALBOARD_FILESPATH: /opt/focalboard/data/files

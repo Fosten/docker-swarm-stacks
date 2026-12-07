@@ -15,6 +15,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+- Configure FOCALBOARD_PROTOCOL env var [fosten]
 - Create Actual Budget Local Deploy workflow [fosten]
 - Configure Forgejo Keycloak settings [fosten]
 - Add PiHole [fosten]
