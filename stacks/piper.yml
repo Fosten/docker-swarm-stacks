@@ -1,0 +1,38 @@
+services:
+  piper:
+    image: lscr.io/linuxserver/piper:latest
+    environment:
+      PUID: 1000
+      PGID: 1000
+      TZ: ${PIPER_TZ}
+      PIPER_VOICE: ${PIPER_VOICE:-en_US-lessac-medium}
+      PIPER_LENGTH: ${PIPER_LENGTH:-1.0}
+      PIPER_NOISE: ${PIPER_NOISE:-0.667}
+      PIPER_NOISEW: ${PIPER_NOISEW:-0.333}
+      PIPER_SPEAKER: ${PIPER_SPEAKER:-0}
+      PIPER_PROCS: ${PIPER_PROCS:-1}
+    volumes:
+      - ${HOME}/piper/data:/config
+    ports:
+      - target: 10200
+        published: ${PIPER_PORT}
+        protocol: tcp
+        mode: ingress
+    networks:
+      - ai-net
+    deploy:
+      replicas: 1
+      placement:
+        constraints:
+          - node.labels.type == ${STACK_PARAM}
+      resources:
+        limits:
+          memory: 1G
+        reservations:
+          memory: 128M
+      labels:
+        - traefik.enable=false
+
+networks:
+  ai-net:
+    external: true
