@@ -43,6 +43,7 @@ Database backup functionality is included. See the [Backup Guide](docs/BACKUP.md
 | [![Keycloak][keycloak-logo]][keycloak-stack] | [![Image][keycloak-image]][keycloak-repo] | [![Tag][keycloak-tag]][keycloak-tags] | [![Version][keycloak-version]][keycloak-releases]<br>[![Release date][keycloak-date]][keycloak-releases] | [![Cloud][keycloak-cloud]][keycloak-workflow]<br>[![Deploy Date][keycloak-cloud-deploy-date]][keycloak-workflow] | [![PostgreSQL][postgresql-image]][postgresql-repo] |
 | [![Kiwix][kiwix-logo]][kiwix-stack] | [![Image][kiwix-image]][kiwix-repo] | [![Tag][kiwix-tag]][kiwix-tags] | [![Version][kiwix-version]][kiwix-releases]<br>[![Release date][kiwix-date]][kiwix-releases] | [![Local][kiwix-local]][kiwix-workflow]<br>[![Deploy Date][kiwix-local-deploy-date]][kiwix-workflow] | ➖ |
 | [![listmonk][listmonk-logo]][listmonk-stack] | [![Image][listmonk-image]][listmonk-repo] | [![Tag][listmonk-tag]][listmonk-tags] | [![Version][listmonk-version]][listmonk-releases]<br>[![Release date][listmonk-date]][listmonk-releases] | [![Cloud][listmonk-cloud]][listmonk-workflow]<br>[![Deploy Date][listmonk-cloud-deploy-date]][listmonk-workflow] | [![PostgreSQL][postgresql-image]][postgresql-repo] |
+| [![LocalAI][localai-logo]][localai-stack] | [![Image][localai-image]][localai-repo] | [![Tag][localai-tag]][localai-tags] | [![Version][localai-version]][localai-releases]<br>[![Release date][localai-date]][localai-releases] | [![Local][localai-local]][localai-local-workflow]<br>[![Deploy Date][localai-local-deploy-date]][localai-local-workflow] | ➖ |
 | [![llama.cpp 16gb][llama-cpp-logo-16gb]][llama-cpp-16gb-stack]<br>[![llama.cpp 8gb][llama-cpp-logo-8gb]][llama-cpp-8gb-stack] | [![Image][llama-cpp-16gb-image]][llama-cpp-repo]<br>[![Image][llama-cpp-8gb-image]][llama-cpp-repo] | [![Tag][llama-cpp-16gb-tag]][llama-cpp-tags]<br>[![Tag][llama-cpp-8gb-tag]][llama-cpp-tags] | [![Version][llama-cpp-version]][llama-cpp-releases]<br>[![Release date][llama-cpp-date]][llama-cpp-releases] | [![Local][llama-cpp-16gb-local]][llama-cpp-16gb-local-workflow]<br>[![Deploy Date][llama-cpp-16gb-local-deploy-date]][llama-cpp-16gb-local-workflow]<br>[![Local][llama-cpp-8gb-local]][llama-cpp-8gb-local-workflow]<br>[![Deploy Date][llama-cpp-8gb-local-deploy-date]][llama-cpp-8gb-local-workflow] | ➖ |
 | [![MailHog][mailhog-logo]][mailhog-stack] | [![Image][mailhog-image]][mailhog-repo] | [![Tag][mailhog-tag]][mailhog-tags] | [![Version][mailhog-version]][mailhog-releases]<br>[![Release date][mailhog-date]][mailhog-releases] | [![Cloud][mailhog-cloud]][mailhog-workflow]<br>[![Deploy Date][mailhog-cloud-deploy-date]][mailhog-workflow] | ➖ |
 | [![Matomo][matomo-logo]][matomo-stack] | [![Image][matomo-image]][matomo-repo]<br>[![Image][mariadb-matomo-image]][mariadb-repo] | [![Tag][matomo-tag]][matomo-tags]<br>[![Tag][mariadb-matomo-tag]][mariadb-tags] | [![Version][matomo-version]][matomo-releases]<br>[![Release date][matomo-date]][matomo-releases]<br>[![Version][mariadb-version]][mariadb-releases]<br>[![Release date][mariadb-date]][mariadb-releases]  | [![Cloud][matomo-cloud]][matomo-workflow]<br>[![Deploy Date][matomo-cloud-deploy-date]][matomo-workflow] | [![MariaDB][mariadb-badge-image]][mariadb-repo] |
@@ -505,6 +506,20 @@ Database backup functionality is included. See the [Backup Guide](docs/BACKUP.md
 [listmonk-cloud]: https://github.com/Fosten/docker-swarm-stacks/actions/workflows/deploy-listmonk.yml/badge.svg
 [listmonk-workflow]: https://github.com/Fosten/docker-swarm-stacks/actions/workflows/deploy-listmonk.yml
 [listmonk-cloud-deploy-date]: https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fapi.github.com%2Frepos%2FFosten%2Fdocker-swarm-stacks%2Factions%2Fworkflows%2Fdeploy-listmonk.yml%2Fruns%3Fstatus%3Dcompleted%26per_page%3D1&query=%24.workflow_runs%5B0%5D.run_started_at&label=&color=6F42C1
+
+<!-- LOCALAI -->
+[localai-logo]: https://img.shields.io/badge/LocalAI-local%20inference-coral?logo=openai&logoColor=white
+[localai-stack]: https://github.com/Fosten/docker-swarm-stacks/blob/main/stacks/localai.yml
+[localai-image]: https://img.shields.io/badge/dynamic/regex?url=https%3A%2F%2Fraw.githubusercontent.com%2FFosten%2Fdocker-swarm-stacks%2Fmain%2Fstacks%2Flocalai.yml&search=%28%3Fm%29%5E%20%20%20%20image%3A%20%28.%2B%29%3A%28%5B%5E%3A%20%5D%2B%29%24&replace=%241&label=&color=blue&style=flat-square
+[localai-repo]: https://hub.docker.com/r/localai/localai
+[localai-tag]: https://img.shields.io/badge/dynamic/regex?url=https%3A%2F%2Fraw.githubusercontent.com%2FFosten%2Fdocker-swarm-stacks%2Fmain%2Fstacks%2Flocalai.yml&search=%28%3Fm%29%5E%20%20%20%20image%3A%20%28.%2B%29%3A%28%5B%5E%3A%20%5D%2B%29%24&replace=%242&label=&color=green&style=flat-square
+[localai-tags]: https://hub.docker.com/r/localai/localai/tags
+[localai-version]: https://img.shields.io/github/v/release/mudler/LocalAI
+[localai-date]: https://img.shields.io/github/release-date/mudler/LocalAI?display_date=published_at
+[localai-releases]: https://github.com/mudler/LocalAI/releases
+[localai-local]: https://github.com/Fosten/docker-swarm-stacks/actions/workflows/local-deploy-localai.yml/badge.svg
+[localai-local-workflow]: https://github.com/Fosten/docker-swarm-stacks/actions/workflows/local-deploy-localai.yml
+[localai-local-deploy-date]: https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fapi.github.com%2Frepos%2FFosten%2Fdocker-swarm-stacks%2Factions%2Fworkflows%2Flocal-deploy-localai.yml%2Fruns%3Fstatus%3Dcompleted%26per_page%3D1&query=%24.workflow_runs%5B0%5D.run_started_at&label=&color=yellow
 
 <!-- LLAMA.CPP -->
 [llama-cpp-logo-16gb]: https://img.shields.io/badge/llama.cpp_16gb-LLM_inference-coral?logo=llama&logoColor=white

@@ -1,0 +1,36 @@
+services:
+  localai:
+    image: localai/localai:latest
+    environment:
+      TZ: ${LOCALAI_TZ}
+      DEBUG: "false"
+      MODELS_PATH: /models
+    volumes:
+      - ${HOME}/localai/models:/models
+      - ${HOME}/localai/data:/data
+    networks:
+      - ai-net
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - curl -fsS http://localhost:8080/readyz || exit 1
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 120s
+    deploy:
+      replicas: 1
+      placement:
+        constraints:
+          - node.labels.type == ${STACK_PARAM}
+      resources:
+        limits:
+          memory: ${LOCALAI_MEMORY_LIMIT:-2G}
+        reservations:
+          memory: ${LOCALAI_MEMORY_RESERVATION:-512M}
+      labels:
+        - traefik.enable=false
+
+networks:
+  ai-net:
+    external: true
