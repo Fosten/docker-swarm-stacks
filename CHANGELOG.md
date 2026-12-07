@@ -15,6 +15,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+- Configure TZ env vars [fosten]
 - Add Mumble [fosten]
 - Add iGotify [fosten]
 - Configure ntfy env vars [fosten]

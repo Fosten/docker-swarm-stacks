@@ -1,14 +1,11 @@
-version: '3.9'
-
 services:
   listmonk:
     image: listmonk/listmonk:latest
-    hostname: ${LISTMONK_FQDN}
     command: [sh, -c, "./listmonk --install --idempotent --yes --config '' && ./listmonk --upgrade --yes --config '' && ./listmonk --config ''"]
     networks:
       - traefik-public
     environment:
-      TZ: "US/Eastern"
+      TZ: ${LISTMONK_TZ}
       LISTMONK_app__address: ${LISTMONK_ADDRESS}
       LISTMONK_db__host: ${LISTMONK_DB_HOST}
       LISTMONK_db__port: ${LISTMONK_DB_PORT}
@@ -29,7 +26,7 @@ services:
       labels:
         - traefik.enable=true
         # change the host here
-        - traefik.http.routers.listmonk.rule=Host(`${LISTMONK_FQDN}`)
+        - traefik.http.routers.listmonk.rule=Host(`${LISTMONK_HOSTNAME}`)
         - traefik.http.services.listmonk.loadbalancer.server.port=9000
         - traefik.http.routers.listmonk.entrypoints=https
         - traefik.http.routers.listmonk.tls=true

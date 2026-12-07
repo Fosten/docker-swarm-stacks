@@ -1,15 +1,13 @@
-version: '3.9'
-
 services:
   apprise:
     image: caronc/apprise:2
     networks:
       - traefik-public
     environment:
+      TZ: ${APPRISE_TZ}
       APPRISE_STATEFUL_MODE: simple
       APPRISE_WORKER_COUNT: "1"
       APPRISE_DEFAULT_FORMAT: text
-      TZ: Etc/UTC
       APPRISE_AUTH_REQUIRED: yes
       APPRISE_USER: ${APPRISE_USER}
       APPRISE_PASSWORD: ${APPRISE_PASSWORD}

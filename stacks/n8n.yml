@@ -1,5 +1,3 @@
-version: '3.9'
-
 services:
   n8n:
     image: docker.n8n.io/n8nio/n8n:latest
@@ -18,8 +16,8 @@ services:
       N8N_PROTOCOL: https
       WEBHOOK_URL: https://${N8N_HOSTNAME}/
       NODE_ENV: production
-      GENERIC_TIMEZONE: America/New_York
-      TZ: America/New_York
+      GENERIC_TIMEZONE: ${N8N_TZ}
+      TZ: ${N8N_TZ}
     volumes:
       - ${HOME}/n8n/data:/home/node/.n8n
       - ${HOME}/n8n/certs/postgres-ca.crt:/opt/custom-certificates/postgres-ca.crt:ro

@@ -2,7 +2,7 @@ services:
   pihole:
     image: pihole/pihole:latest
     environment:
-      TZ: America/New_York
+      TZ: ${PIHOLE_TZ}
       FTLCONF_webserver_api_password: ${PIHOLE_PASSWORD}
       FTLCONF_dns_listeningMode: ALL
       FTLCONF_dns_upstreams: 1.1.1.1;1.0.0.1

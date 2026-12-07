@@ -2,7 +2,7 @@ services:
   jellyfin:
     image: jellyfin/jellyfin:12
     environment:
-      TZ: America/New_York
+      TZ: ${JELLYFIN_TZ}
     networks:
       - traefik-public
     volumes:
