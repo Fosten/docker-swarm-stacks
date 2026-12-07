@@ -46,6 +46,7 @@ Database backup functionality is included. See the [Backup Guide](docs/BACKUP.md
 | [![MailHog][mailhog-logo]][mailhog-stack] | [![Image][mailhog-image]][mailhog-repo] | [![Tag][mailhog-tag]][mailhog-tags] | [![Version][mailhog-version]][mailhog-releases]<br>[![Release date][mailhog-date]][mailhog-releases] | [![Cloud][mailhog-cloud]][mailhog-workflow]<br>[![Deploy Date][mailhog-cloud-deploy-date]][mailhog-workflow] | ➖ |
 | [![Matomo][matomo-logo]][matomo-stack] | [![Image][matomo-image]][matomo-repo]<br>[![Image][mariadb-matomo-image]][mariadb-repo] | [![Tag][matomo-tag]][matomo-tags]<br>[![Tag][mariadb-matomo-tag]][mariadb-tags] | [![Version][matomo-version]][matomo-releases]<br>[![Release date][matomo-date]][matomo-releases]<br>[![Version][mariadb-version]][mariadb-releases]<br>[![Release date][mariadb-date]][mariadb-releases]  | [![Cloud][matomo-cloud]][matomo-workflow]<br>[![Deploy Date][matomo-cloud-deploy-date]][matomo-workflow] | [![MariaDB][mariadb-badge-image]][mariadb-repo] |
 | [![Mixpost][mixpost-logo]][mixpost-stack] | [![Image][mixpost-image]][mixpost-repo]<br>[![Image][mariadb-mixpost-image]][mariadb-repo]<br>[![Image][redis-mixpost-image]][redis-repo] | [![Tag][mixpost-tag]][mixpost-tags]<br>[![Tag][mariadb-mixpost-tag]][mariadb-tags]<br>[![Tag][redis-mixpost-tag]][redis-tags] | [![Version][mixpost-version]][mixpost-releases]<br>[![Release date][mixpost-date]][mixpost-releases]<br>[![Version][mariadb-version]][mariadb-releases]<br>[![Release date][mariadb-date]][mariadb-releases]<br>[![Version][redis-version]][redis-releases]<br>[![Release date][redis-date]][redis-releases] | [![Cloud][mixpost-cloud]][mixpost-workflow]<br>[![Deploy Date][mixpost-cloud-deploy-date]][mixpost-workflow] | [![MariaDB][mariadb-badge-image]][mariadb-repo] [![Redis][redis-badge-image]][redis-repo] |
+| [![Mumble][mumble-logo]][mumble-stack] | [![Image][mumble-image]][mumble-repo] | [![Tag][mumble-tag]][mumble-tags] | [![Version][mumble-version]][mumble-releases]<br>[![Release date][mumble-date]][mumble-releases] | [![Local][mumble-local]][mumble-local-workflow]<br>[![Deploy Date][mumble-local-deploy-date]][mumble-local-workflow] | ➖ |
 | [![n8n][n8n-logo]][n8n-stack] | [![Image][n8n-image]][n8n-repo] | [![Tag][n8n-tag]][n8n-tags] | [![Version][n8n-version]][n8n-releases]<br>[![Release date][n8n-date]][n8n-releases] | [![Cloud][n8n-cloud]][n8n-workflow]<br>[![Deploy Date][n8n-cloud-deploy-date]][n8n-workflow] | [![PostgreSQL][postgresql-image]][postgresql-repo] |
 | [![Netdata][netdata-logo]][netdata-stack] | [![Image][netdata-central-image]][netdata-repo]<br>[![Image][netdata-client-image]][netdata-repo] | [![Tag][netdata-central-tag]][netdata-tags]<br>[![Tag][netdata-client-tag]][netdata-tags] | [![Version][netdata-version]][netdata-releases]<br>[![Release date][netdata-date]][netdata-releases] | [![Cloud][netdata-cloud]][netdata-workflow]<br>[![Deploy Date][netdata-cloud-deploy-date]][netdata-workflow] | ➖ |
 | [![Nextcloud][nextcloud-logo]][nextcloud-stack] | [![Image][nextcloud-image]][nextcloud-repo] | [![Tag][nextcloud-tag]][nextcloud-tags] | [![Version][nextcloud-version]][nextcloud-releases]<br>[![Release date][nextcloud-date]][nextcloud-releases] | [![Cloud][nextcloud-cloud]][nextcloud-cloud-workflow]<br>[![Deploy Date][nextcloud-cloud-deploy-date]][nextcloud-cloud-workflow]<br>[![Local][nextcloud-local]][nextcloud-local-workflow]<br>[![Deploy Date][nextcloud-local-deploy-date]][nextcloud-local-workflow] | [![PostgreSQL][postgresql-image]][postgresql-repo] |
@@ -584,6 +585,21 @@ Database backup functionality is included. See the [Backup Guide](docs/BACKUP.md
 [mongodb-repo]: https://hub.docker.com/_/mongo
 [mongodb-version]: https://img.shields.io/github/v/tag/mongodb/mongo
 [mongodb-releases]: https://github.com/n8n-io/n8n/tags
+
+
+<!-- MUMBLE -->
+[mumble-logo]: https://img.shields.io/badge/Mumble-voice%20chat-coral?logo=mumble&logoColor=white
+[mumble-stack]: https://github.com/Fosten/docker-swarm-stacks/blob/main/stacks/mumble.yml
+[mumble-image]: https://img.shields.io/badge/dynamic/regex?url=https%3A%2F%2Fraw.githubusercontent.com%2FFosten%2Fdocker-swarm-stacks%2Fmain%2Fstacks%2Fmumble.yml&search=%28%3Fm%29%5E%20%20%20%20image%3A%20%28.%2B%29%3A%28%5B%5E%3A%20%5D%2B%29%24&replace=%241&label=&color=blue&style=flat-square
+[mumble-repo]: https://hub.docker.com/r/mumblevoip/mumble-server
+[mumble-tag]: https://img.shields.io/badge/dynamic/regex?url=https%3A%2F%2Fraw.githubusercontent.com%2FFosten%2Fdocker-swarm-stacks%2Fmain%2Fstacks%2Fmumble.yml&search=%28%3Fm%29%5E%20%20%20%20image%3A%20%28.%2B%29%3A%28%5B%5E%3A%20%5D%2B%29%24&replace=%242&label=&color=green&style=flat-square
+[mumble-tags]: https://hub.docker.com/r/mumblevoip/mumble-server/tags
+[mumble-version]: https://img.shields.io/github/v/release/mumble-voip/mumble
+[mumble-date]: https://img.shields.io/github/release-date/mumble-voip/mumble?display_date=published_at
+[mumble-releases]: https://github.com/mumble-voip/mumble/releases
+[mumble-local]: https://github.com/Fosten/docker-swarm-stacks/actions/workflows/local-deploy-mumble.yml/badge.svg
+[mumble-local-workflow]: https://github.com/Fosten/docker-swarm-stacks/actions/workflows/local-deploy-mumble.yml
+[mumble-local-deploy-date]: https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fapi.github.com%2Frepos%2FFosten%2Fdocker-swarm-stacks%2Factions%2Fworkflows%2Flocal-deploy-mumble.yml%2Fruns%3Fstatus%3Dcompleted%26per_page%3D1&query=%24.workflow_runs%5B0%5D.run_started_at&label=&color=6F42C1
 
 <!-- N8N -->
 [n8n-logo]: https://img.shields.io/badge/n8n-workflow_automation-coral?logo=n8n&logoColor=white

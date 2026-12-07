@@ -1,0 +1,22 @@
+services:
+  mumble:
+    image: mumblevoip/mumble-server:v1.6
+    volumes:
+      - ${HOME}/mumble/data:/data
+    environment:
+      MUMBLE_SUPERUSER_PASSWORD: ${MUMBLE_SUPERUSER_PASSWORD}
+      TZ: ${MUMBLE_TZ}
+    ports:
+      - target: 64738
+        published: ${MUMBLE_PORT}
+        protocol: tcp
+        mode: host
+      - target: 64738
+        published: ${MUMBLE_PORT}
+        protocol: udp
+        mode: host
+    deploy:
+      replicas: 1
+      placement:
+        constraints:
+          - node.labels.type == ${STACK_PARAM}
