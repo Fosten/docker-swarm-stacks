@@ -15,6 +15,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+- Use bare major version image tag 2 for n8n [fosten]
 - Add LocalAI [fosten]
 - Add Piper [fosten]
 - Add Faster-Whisper [fosten]

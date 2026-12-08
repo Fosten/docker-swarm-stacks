@@ -1,6 +1,6 @@
 services:
   n8n:
-    image: docker.n8n.io/n8nio/n8n:latest
+    image: docker.n8n.io/n8nio/n8n:2
     environment:
       DB_TYPE: postgresdb
       DB_POSTGRESDB_HOST: ${N8N_POSTGRES_HOST}
