@@ -1,6 +1,6 @@
 services:
   loki:
-    image: grafana/loki:latest
+    image: grafana/loki:3
     user: "${LOKI_APP_UID}:${LOKI_APP_GID}"
     command:
       - "-config.file=/etc/loki/local-config.yaml"
