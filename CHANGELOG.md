@@ -15,6 +15,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+- Configure N8N_LICENSE_ACTIVATION_KEY and KC_REALM env vars [fosten]
 - Use bare major version image tag 2 for n8n [fosten]
 - Add LocalAI [fosten]
 - Add Piper [fosten]

@@ -18,6 +18,8 @@ services:
       NODE_ENV: production
       GENERIC_TIMEZONE: ${N8N_TZ}
       TZ: ${N8N_TZ}
+      N8N_EDITOR_BASE_URL: https://${N8N_HOSTNAME}/
+      N8N_LICENSE_ACTIVATION_KEY: ${N8N_LICENSE_ACTIVATION_KEY}
     volumes:
       - ${HOME}/n8n/data:/home/node/.n8n
       - ${HOME}/n8n/certs/postgres-ca.crt:/opt/custom-certificates/postgres-ca.crt:ro
