@@ -1,5 +1,3 @@
-version: '3.9'
-
 services:
   kiwix:
     image: ghcr.io/kiwix/kiwix-serve:latest
