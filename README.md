@@ -29,7 +29,7 @@ Database backup functionality is included. See the [Backup Guide](docs/BACKUP.md
 | [![Focalboard][focalboard-logo]][focalboard-stack] | [![Image][focalboard-image]][focalboard-repo] | [![Tag][focalboard-tag]][focalboard-tags] | [![Version][focalboard-version]][focalboard-releases]<br>[![Release date][focalboard-date]][focalboard-releases] | [![Cloud][focalboard-cloud]][focalboard-cloud-workflow]<br>[![Deploy Date][focalboard-cloud-deploy-date]][focalboard-cloud-workflow] | [![PostgreSQL][postgresql-image]][postgresql-repo] |
 | [![Forgejo][forgejo-logo]][forgejo-stack] | [![Image][forgejo-image]][forgejo-repo] | [![Tag][forgejo-tag]][forgejo-tags] | [![Release][forgejo-release]][forgejo-releases] | [![Cloud][forgejo-cloud]][forgejo-workflow]<br>[![Deploy Date][forgejo-cloud-deploy-date]][forgejo-workflow] | [![PostgreSQL][postgresql-image]][postgresql-repo] |
 | [![GitLab][gitlab-logo]][gitlab-stack] | [![Image][gitlab-ce-image]][gitlab-ce-repo]<br>[![Image][gitlab-runner-image]][gitlab-runner-repo] | [![Tag][gitlab-ce-tag]][gitlab-ce-tags]<br>[![Tag][gitlab-runner-tag]][gitlab-runner-tags] | ➖<br>➖ | [![Cloud][gitlab-ce-cloud]][gitlab-ce-workflow]<br>[![Deploy Date][gitlab-cloud-deploy-date]][gitlab-ce-workflow] | [![PostgreSQL][postgresql-image]][postgresql-repo] |
-| [![Gotify][gotify-logo]][gotify-stack] | [![Image][gotify-image]][gotify-repo] | [![Tag][gotify-tag]][gotify-tags] | [![Version][gotify-version]][gotify-releases]<br>[![Release date][gotify-date]][gotify-releases] | [![Cloud][gotify-cloud]][gotify-workflow]<br>[![Deploy Date][gotify-cloud-deploy-date]][gotify-workflow] | ➖ |
+| [![Gotify][gotify-logo]][gotify-stack] | [![Image][gotify-image]][gotify-repo]<br>[![Image][igotify-image]][igotify-repo] | [![Tag][gotify-tag]][gotify-tags]<br>[![Tag][igotify-tag]][igotify-tags] | [![Version][gotify-version]][gotify-releases]<br>[![Release date][gotify-date]][gotify-releases]<br>[![Version][igotify-version]][igotify-releases]<br>[![Release date][igotify-date]][igotify-releases] | [![Cloud][gotify-cloud]][gotify-workflow]<br>[![Deploy Date][gotify-cloud-deploy-date]][gotify-workflow] | ➖ |
 | [![Grafana][grafana-logo]][grafana-stack] | [![Image][grafana-image]][grafana-repo] | [![Tag][grafana-tag]][grafana-tags] | [![Version][grafana-version]][grafana-releases]<br>[![Release date][grafana-date]][grafana-releases] | [![Cloud][grafana-cloud]][grafana-cloud-workflow]<br>[![Deploy Date][grafana-cloud-deploy-date]][grafana-cloud-workflow]<br>[![Local][grafana-local]][grafana-local-workflow]<br>[![Deploy Date][grafana-local-deploy-date]][grafana-local-workflow] | [![PostgreSQL][postgresql-image]][postgresql-repo] |
 | [![Grafana Alloy][alloy-logo]][alloy-stack] | [![Image][alloy-image]][alloy-repo] | [![Tag][alloy-tag]][alloy-tags] | [![Version][alloy-version]][alloy-releases]<br>[![Release date][alloy-date]][alloy-releases] | [![Cloud][alloy-cloud]][alloy-cloud-workflow]<br>[![Deploy Date][alloy-cloud-deploy-date]][alloy-cloud-workflow]<br>[![Local][alloy-local]][alloy-local-workflow]<br>[![Deploy Date][alloy-local-deploy-date]][alloy-local-workflow] | ➖ |
 | [![Grafana Loki][loki-logo]][loki-stack] | [![Image][loki-image]][loki-repo] | [![Tag][loki-tag]][loki-tags] | [![Version][loki-version]][loki-releases]<br>[![Release date][loki-date]][loki-releases] | [![Cloud][loki-cloud]][loki-cloud-workflow]<br>[![Deploy Date][loki-cloud-deploy-date]][loki-cloud-workflow]<br>[![Local][loki-local]][loki-local-workflow]<br>[![Deploy Date][loki-local-deploy-date]][loki-local-workflow] | ➖ |
@@ -284,9 +284,9 @@ Database backup functionality is included. See the [Backup Guide](docs/BACKUP.md
 <!-- GOTIFY -->
 [gotify-logo]: https://img.shields.io/badge/Gotify-push_notifications-coral?logo=gotify&logoColor=white
 [gotify-stack]: https://github.com/Fosten/docker-swarm-stacks/blob/main/stacks/gotify.yml
-[gotify-image]: https://img.shields.io/badge/dynamic/regex?url=https%3A%2F%2Fraw.githubusercontent.com%2FFosten%2Fdocker-swarm-stacks%2Fmain%2Fstacks%2Fgotify.yml&search=%28%3Fm%29%5E%20%20%20%20image%3A%20%28.%2B%29%3A%28%5B%5E%3A%20%5D%2B%29%24&replace=%241&label=&color=blue&style=flat-square
+[gotify-image]: https://img.shields.io/badge/dynamic/regex?url=https%3A%2F%2Fraw.githubusercontent.com%2FFosten%2Fdocker-swarm-stacks%2Fmain%2Fstacks%2Fgotify.yml&search=%28%3Fm%29%5E%20%20gotify%3A%5B%5Cs%5CS%5D%2A%3F%5Cn%20%20%20%20image%3A%20%28%5B%5E%3A%5Cn%5D%2B%29%3A%28%5B%5E%5Cn%5D%2B%29&replace=%241&label=&color=blue&style=flat-square
 [gotify-repo]: https://hub.docker.com/r/gotify/server
-[gotify-tag]: https://img.shields.io/badge/dynamic/regex?url=https%3A%2F%2Fraw.githubusercontent.com%2FFosten%2Fdocker-swarm-stacks%2Fmain%2Fstacks%2Fgotify.yml&search=%28%3Fm%29%5E%20%20%20%20image%3A%20%28.%2B%29%3A%28%5B%5E%3A%20%5D%2B%29%24&replace=%242&label=&color=green&style=flat-square
+[gotify-tag]: https://img.shields.io/badge/dynamic/regex?url=https%3A%2F%2Fraw.githubusercontent.com%2FFosten%2Fdocker-swarm-stacks%2Fmain%2Fstacks%2Fgotify.yml&search=%28%3Fm%29%5E%20%20gotify%3A%5B%5Cs%5CS%5D%2A%3F%5Cn%20%20%20%20image%3A%20%28%5B%5E%3A%5Cn%5D%2B%29%3A%28%5B%5E%5Cn%5D%2B%29&replace=%242&label=&color=green&style=flat-square
 [gotify-tags]: https://hub.docker.com/r/gotify/server/tags
 [gotify-version]: https://img.shields.io/github/v/release/gotify/server
 [gotify-date]: https://img.shields.io/github/release-date/gotify/server?display_date=published_at
@@ -294,6 +294,15 @@ Database backup functionality is included. See the [Backup Guide](docs/BACKUP.md
 [gotify-cloud]: https://github.com/Fosten/docker-swarm-stacks/actions/workflows/cloud-deploy-gotify.yml/badge.svg
 [gotify-workflow]: https://github.com/Fosten/docker-swarm-stacks/actions/workflows/cloud-deploy-gotify.yml
 [gotify-cloud-deploy-date]: https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fapi.github.com%2Frepos%2FFosten%2Fdocker-swarm-stacks%2Factions%2Fworkflows%2Fcloud-deploy-gotify.yml%2Fruns%3Fstatus%3Dcompleted%26per_page%3D1&query=%24.workflow_runs%5B0%5D.run_started_at&label=&color=6F42C1
+
+<!-- IGOTIFY -->
+[igotify-image]: https://img.shields.io/badge/dynamic/regex?url=https%3A%2F%2Fraw.githubusercontent.com%2FFosten%2Fdocker-swarm-stacks%2Fmain%2Fstacks%2Fgotify.yml&search=%28%3Fm%29%5E%20%20igotify%3A%5B%5Cs%5CS%5D%2A%3F%5Cn%20%20%20%20image%3A%20%28%5B%5E%3A%5Cn%5D%2B%29%3A%5B%5E%5Cn%5D%2B&replace=%241&label=&color=blue&style=flat-square
+[igotify-repo]: https://github.com/androidseb25/iGotify-Notification-Assistent/pkgs/container/igotify-notification-assist
+[igotify-tag]: https://img.shields.io/badge/dynamic/regex?url=https%3A%2F%2Fraw.githubusercontent.com%2FFosten%2Fdocker-swarm-stacks%2Fmain%2Fstacks%2Fgotify.yml&search=%28%3Fm%29%5E%20%20igotify%3A%5B%5Cs%5CS%5D%2A%3F%5Cn%20%20%20%20image%3A%20%28%5B%5E%3A%5Cn%5D%2B%29%3A%28%5B%5E%5Cn%5D%2B%29&replace=%242&label=&color=green&style=flat-square
+[igotify-tags]: https://github.com/androidseb25/iGotify-Notification-Assistent/pkgs/container/igotify-notification-assist
+[igotify-version]: https://img.shields.io/github/v/release/androidseb25/iGotify-Notification-Assistent
+[igotify-date]: https://img.shields.io/github/release-date/androidseb25/iGotify-Notification-Assistent?display_date=published_at
+[igotify-releases]: https://github.com/androidseb25/iGotify-Notification-Assistent/releases
 
 <!-- GRAFANA -->
 [grafana-logo]: https://img.shields.io/badge/Grafana-monitoring-coral?logo=grafana&logoColor=white
@@ -916,9 +925,9 @@ Database backup functionality is included. See the [Backup Guide](docs/BACKUP.md
 <!-- PROMETHEUS -->
 [prometheus-logo]: https://img.shields.io/badge/Prometheus-monitoring-coral?logo=prometheus&logoColor=white
 [prometheus-stack]: https://github.com/Fosten/docker-swarm-stacks/blob/main/stacks/prometheus.yml
-[prometheus-image]: https://img.shields.io/badge/dynamic/regex?url=https%3A%2F%2Fraw.githubusercontent.com%2FFosten%2Fdocker-swarm-stacks%2Fmain%2Fstacks%2Fprometheus.yml&search=%28%3Fm%29%5E%20%20%20%20image%3A%20%28.%2B%29%3A%28%5B%5E%3A%20%5D%2B%29%24&replace=%241&label=&color=blue&style=flat-square
+[prometheus-image]: https://img.shields.io/badge/dynamic/regex?url=https%3A%2F%2Fraw.githubusercontent.com%2FFosten%2Fdocker-swarm-stacks%2Fmain%2Fstacks%2Fprometheus.yml&search=%28%3Fm%29%5E%20%20prometheus%3A%5B%5Cs%5CS%5D%2A%3F%5Cn%20%20%20%20image%3A%20%28%5B%5E%3A%5Cn%5D%2B%29%3A%28%5B%5E%5Cn%5D%2B%29&replace=%241&label=&color=blue&style=flat-square
 [prometheus-repo]: https://hub.docker.com/r/prom/prometheus
-[prometheus-tag]: https://img.shields.io/badge/dynamic/regex?url=https%3A%2F%2Fraw.githubusercontent.com%2FFosten%2Fdocker-swarm-stacks%2Fmain%2Fstacks%2Fprometheus.yml&search=%28%3Fm%29%5E%20%20%20%20image%3A%20%28.%2B%29%3A%28%5B%5E%3A%20%5D%2B%29%24&replace=%242&label=&color=green&style=flat-square
+[prometheus-tag]: https://img.shields.io/badge/dynamic/regex?url=https%3A%2F%2Fraw.githubusercontent.com%2FFosten%2Fdocker-swarm-stacks%2Fmain%2Fstacks%2Fprometheus.yml&search=%28%3Fm%29%5E%20%20prometheus%3A%5B%5Cs%5CS%5D%2A%3F%5Cn%20%20%20%20image%3A%20%28%5B%5E%3A%5Cn%5D%2B%29%3A%28%5B%5E%5Cn%5D%2B%29&replace=%242&label=&color=green&style=flat-square
 [prometheus-tags]: https://hub.docker.com/r/prom/prometheus/tags
 [prometheus-version]: https://img.shields.io/github/v/release/prometheus/prometheus
 [prometheus-date]: https://img.shields.io/github/release-date/prometheus/prometheus?display_date=published_at
