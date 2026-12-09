@@ -51,7 +51,5 @@ services:
           memory: ${PI8_LLAMA_MEMORY_RESERVATION:-3G}
 
 networks:
-  traefik-public:
-    external: true
   ai-net:
     external: true

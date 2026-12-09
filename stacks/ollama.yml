@@ -26,7 +26,5 @@ services:
           memory: ${OLLAMA_MEMORY_LIMIT}
 
 networks:
-  traefik-public:
-    external: true
   ai-net:
     external: true
