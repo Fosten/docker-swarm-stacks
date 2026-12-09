@@ -15,6 +15,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+- Bump OpenCode from latest v1 to 2.5.1 [fosten]
 - Use bare major version image tag 3 for loki [fosten]
 - Configure N8N_LICENSE_ACTIVATION_KEY and KC_REALM env vars [fosten]
 - Use bare major version image tag 2 for n8n [fosten]
