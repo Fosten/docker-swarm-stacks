@@ -15,6 +15,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+- Configure Dozzle Keycloak [fosten]
 - Configure LLAMA_ARG_REASONING and LLAMA_ARG_REASONING_FORMAT env vars [fosten]
 - Remove traefik-public for LLMs [fosten]
 - Bump OpenCode from latest v1 to 2.5.1 [fosten]

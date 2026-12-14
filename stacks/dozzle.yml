@@ -10,8 +10,15 @@ services:
       DOZZLE_MODE: swarm
       DOZZLE_NO_ANALYTICS: "true"
       DOZZLE_HOSTNAME: "{{.Node.Hostname}}"
+      DOZZLE_AUTH_PROVIDER: oidc
+      DOZZLE_AUTH_OIDC_ISSUER: https://${KC_HOSTNAME}/realms/${KC_REALM}
+      DOZZLE_AUTH_OIDC_CLIENT_ID: ${DOZZLE_OIDC_CLIENT_ID}
+      DOZZLE_AUTH_OIDC_CLIENT_SECRET: ${DOZZLE_OIDC_CLIENT_SECRET}
+      DOZZLE_AUTH_OIDC_NAME: Keycloak
+      DOZZLE_AUTH_TTL: 8h
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock:ro
+      - ${HOME}/dozzle/data:/data
     deploy:
       mode: global
       endpoint_mode: dnsrr
@@ -22,7 +29,10 @@ services:
         - traefik.http.routers.dozzle.entrypoints=${TRAEFIK_ENTRYPOINT}
         - traefik.http.routers.dozzle.tls=${TRAEFIK_TLS_ENABLED}
         - traefik.http.routers.dozzle.tls.certresolver=mydnschallenge
-
+        - traefik.http.services.dozzle.loadbalancer.sticky.cookie=true
+        - traefik.http.services.dozzle.loadbalancer.sticky.cookie.name=dozzle_sticky
+        - traefik.http.services.dozzle.loadbalancer.sticky.cookie.secure=true
+        - traefik.http.services.dozzle.loadbalancer.sticky.cookie.httpOnly=true
 networks:
   traefik-public:
     external: true
