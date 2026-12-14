@@ -19,6 +19,12 @@ services:
       - ${HOME}/etherpad/plugins:/opt/etherpad-lite/src/plugin_packages
       - ${HOME}/etherpad/var:/opt/etherpad-lite/var
       - ${HOME}/etherpad/settings.json:/opt/etherpad-lite/settings.json
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:9001/health | grep -E 'pass|ok|up' > /dev/null || exit 1"]
+      start_period: 30s
+      interval: 5s
+      timeout: 3s
+      retries: 4
     deploy:
       replicas: 1
       placement:
