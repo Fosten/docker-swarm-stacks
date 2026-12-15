@@ -22,7 +22,7 @@ services:
         - traefik.http.services.opencode.loadbalancer.server.port=3000
         - traefik.http.routers.opencode.entrypoints=${TRAEFIK_ENTRYPOINT}
         - traefik.http.routers.opencode.tls=${TRAEFIK_TLS_ENABLED}
-        - traefik.http.routers.opencode.tls.certresolver=mydnschallenge
+        - traefik.http.routers.opencode.tls.certresolver=${TRAEFIK_RESOLVER_NAME}
 
 networks:
   traefik-public:

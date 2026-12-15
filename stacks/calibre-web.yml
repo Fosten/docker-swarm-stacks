@@ -22,7 +22,7 @@ services:
         - traefik.http.services.calibre-web.loadbalancer.server.port=8083
         - traefik.http.routers.calibre-web.entrypoints=${TRAEFIK_ENTRYPOINT}
         - traefik.http.routers.calibre-web.tls=${TRAEFIK_TLS_ENABLED}
-        - traefik.http.routers.calibre-web.tls.certresolver=mydnschallenge
+        - traefik.http.routers.calibre-web.tls.certresolver=${TRAEFIK_RESOLVER_NAME}
 
 networks:
   traefik-public:

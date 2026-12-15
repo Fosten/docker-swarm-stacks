@@ -26,7 +26,7 @@ services:
         - traefik.http.services.alloy.loadbalancer.server.port=12345
         - traefik.http.routers.alloy.entrypoints=${TRAEFIK_ENTRYPOINT}
         - traefik.http.routers.alloy.tls=${TRAEFIK_TLS_ENABLED}
-        - traefik.http.routers.alloy.tls.certresolver=mydnschallenge
+        - traefik.http.routers.alloy.tls.certresolver=${TRAEFIK_RESOLVER_NAME}
 
 networks:
   traefik-public:

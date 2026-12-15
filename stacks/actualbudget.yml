@@ -16,7 +16,7 @@ services:
         - traefik.http.services.actual-budget.loadbalancer.server.port=5006
         - traefik.http.routers.actual-budget.entrypoints=${TRAEFIK_ENTRYPOINT}
         - traefik.http.routers.actual-budget.tls=${TRAEFIK_TLS_ENABLED}
-        - traefik.http.routers.actual-budget.tls.certresolver=mydnschallenge
+        - traefik.http.routers.actual-budget.tls.certresolver=${TRAEFIK_RESOLVER_NAME}
 
 networks:
   traefik-public:

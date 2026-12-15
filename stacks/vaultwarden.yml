@@ -40,7 +40,7 @@ services:
         - traefik.http.services.vaultwarden.loadbalancer.server.port=80
         - traefik.http.routers.vaultwarden.entrypoints=https
         - traefik.http.routers.vaultwarden.tls=true
-        - traefik.http.routers.vaultwarden.tls.certresolver=mydnschallenge
+        - traefik.http.routers.vaultwarden.tls.certresolver=${TRAEFIK_RESOLVER_NAME}
 
 networks:
   traefik-public:

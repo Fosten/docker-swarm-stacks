@@ -24,7 +24,7 @@ services:
         - traefik.http.services.focalboard.loadbalancer.server.port=8000
         - traefik.http.routers.focalboard.entrypoints=${TRAEFIK_ENTRYPOINT}
         - traefik.http.routers.focalboard.tls=${TRAEFIK_TLS_ENABLED}
-        - traefik.http.routers.focalboard.tls.certresolver=mydnschallenge
+        - traefik.http.routers.focalboard.tls.certresolver=${TRAEFIK_RESOLVER_NAME}
 
 networks:
   traefik-public:

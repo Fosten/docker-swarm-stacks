@@ -19,7 +19,7 @@ services:
         - traefik.http.services.portainer.loadbalancer.server.port=9000
         - traefik.http.routers.portainer.entrypoints=${TRAEFIK_ENTRYPOINT}
         - traefik.http.routers.portainer.tls=${TRAEFIK_TLS_ENABLED}
-        - traefik.http.routers.portainer.tls.certresolver=mydnschallenge
+        - traefik.http.routers.portainer.tls.certresolver=${TRAEFIK_RESOLVER_NAME}
 
   portainer-agent:
     image: portainer/agent:sts

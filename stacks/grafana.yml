@@ -27,7 +27,7 @@ services:
         - traefik.http.services.grafana.loadbalancer.server.port=3000
         - traefik.http.routers.grafana.entrypoints=${TRAEFIK_ENTRYPOINT}
         - traefik.http.routers.grafana.tls=${TRAEFIK_TLS_ENABLED}
-        - traefik.http.routers.grafana.tls.certresolver=mydnschallenge
+        - traefik.http.routers.grafana.tls.certresolver=${TRAEFIK_RESOLVER_NAME}
 
 networks:
   traefik-public:
