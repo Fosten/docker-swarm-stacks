@@ -10,6 +10,11 @@ services:
       WUD_AUTH_ADMIN_PASSWORD: ${WUD_AUTH_ADMIN_PASSWORD}
       WUD_WATCHER_SWARM_LOCAL_SOCKET: /var/run/docker.sock
       WUD_WATCHER_LOCAL_WATCHDIGESTDEFAULT: "true"
+      WUD_AUTH_OIDC_KEYCLOAK_CLIENTID: ${WUD_AUTH_OIDC_KEYCLOAK_CLIENTID}
+      WUD_AUTH_OIDC_KEYCLOAK_CLIENTSECRET: ${WUD_AUTH_OIDC_KEYCLOAK_CLIENTSECRET}
+      WUD_AUTH_OIDC_KEYCLOAK_DISCOVERY: https://${KC_HOSTNAME}/realms/${KC_REALM}/.well-known/openid-configuration
+      WUD_AUTH_OIDC_KEYCLOAK_USERNAMECLAIM: preferred_username # or email
+      WUD_AUTH_OIDC_KEYCLOAK_REDIRECT: "true" # optional (to skip internal login page)
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
     deploy:
