@@ -34,9 +34,9 @@ services:
         - traefik.enable=true
         - traefik.http.routers.etherpad.rule=Host(`${ETHERPAD_HOSTNAME}`)
         - traefik.http.services.etherpad.loadbalancer.server.port=9001
-        - traefik.http.routers.etherpad.entrypoints=${TRAEFIK_ENTRYPOINT}
-        - traefik.http.routers.etherpad.tls=${TRAEFIK_TLS_ENABLED}
-        - traefik.http.routers.etherpad.tls.certresolver=mydnschallenge
+        - traefik.http.routers.etherpad.entrypoints=https
+        - traefik.http.routers.etherpad.tls=true
+        - traefik.http.routers.etherpad.tls.certresolver=${TRAEFIK_RESOLVER_NAME}
         - traefik.http.routers.etherpad.service=etherpad
         - traefik.http.routers.etherpad.middlewares=keycloakopenid-basic-client
 
