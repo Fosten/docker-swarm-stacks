@@ -9,6 +9,7 @@ services:
       WUD_AUTH_ADMIN_USER: ${WUD_AUTH_ADMIN_USER}
       WUD_AUTH_ADMIN_PASSWORD: ${WUD_AUTH_ADMIN_PASSWORD}
       WUD_WATCHER_SWARM_LOCAL_SOCKET: /var/run/docker.sock
+      WUD_WATCHER_LOCAL_WATCHDIGESTDEFAULT: "true"
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
     deploy:
