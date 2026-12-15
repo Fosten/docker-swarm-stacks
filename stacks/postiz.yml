@@ -18,6 +18,14 @@ services:
       STORAGE_PROVIDER: local
       UPLOAD_DIRECTORY: /uploads
       NEXT_PUBLIC_UPLOAD_DIRECTORY: /uploads
+      POSTIZ_GENERIC_OAUTH: "true"
+      NEXT_PUBLIC_POSTIZ_OAUTH_DISPLAY_NAME: Keycloak
+      POSTIZ_OAUTH_URL: https://${KC_HOSTNAME}
+      POSTIZ_OAUTH_AUTH_URL: https://${KC_HOSTNAME}/realms/${KC_REALM}/protocol/openid-connect/auth
+      POSTIZ_OAUTH_TOKEN_URL: https://${KC_HOSTNAME}/realms/${KC_REALM}/protocol/openid-connect/token
+      POSTIZ_OAUTH_USERINFO_URL: https://${KC_HOSTNAME}/realms/${KC_REALM}/protocol/openid-connect/userinfo
+      POSTIZ_OAUTH_CLIENT_ID: ${POSTIZ_OAUTH_CLIENT_ID}
+      POSTIZ_OAUTH_CLIENT_SECRET: ${POSTIZ_OAUTH_CLIENT_SECRET}
     volumes:
       - ${HOME}/postiz/config:/config
       - ${HOME}/postiz/uploads:/uploads
