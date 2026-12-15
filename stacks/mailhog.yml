@@ -20,9 +20,6 @@ services:
           - node.labels.type == ${STACK_PARAM}
       labels:
         - traefik.enable=true
-        - traefik.swarm.network=traefik-public
-        - traefik.constraint-label=traefik-public
-        # Change the host here
         - traefik.http.routers.mailhog.rule=Host(`${MAILHOG_HOSTNAME}`)
         - traefik.http.services.mailhog.loadbalancer.server.port=8025
         - traefik.http.routers.mailhog.entrypoints=https

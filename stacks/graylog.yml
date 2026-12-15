@@ -41,8 +41,6 @@ services:
           - node.labels.type == happyapp
       labels:
         - traefik.enable=true
-        - traefik.swarm.network=traefik-public
-        - traefik.constraint-label=traefik-public
         - traefik.http.routers.graylog.rule=Host(`${GRAYLOG_HOSTNAME}`)
         - traefik.http.services.graylog.loadbalancer.server.port=9000
         - traefik.http.routers.graylog.entrypoints=https

@@ -19,8 +19,6 @@ services:
           - node.labels.type == proxy13
       labels:
         - traefik.enable=true
-        - traefik.swarm.network=traefik-public
-        - traefik.constraint-label=traefik-public
         # SERVICES: Main
         - traefik.http.services.matomo.loadbalancer.server.port=80
         # HOSTS: Main

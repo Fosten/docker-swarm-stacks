@@ -15,6 +15,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+- Remove traefik.swarm.network and traefik.constraint-label [fosten]
 - Use TRAEFIK_RESOLVER_NAME for local stacks [fosten]
 - Merge Traefik cloud and local dashboards [fosten]
 - Configure local HTTPS support with custom TLS certificates [fosten]
