@@ -20,3 +20,5 @@ services:
       placement:
         constraints:
           - node.labels.type == ${STACK_PARAM}
+      labels:
+        - traefik.enable=false
