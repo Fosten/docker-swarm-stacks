@@ -71,21 +71,15 @@ services:
       labels:
         - traefik.enable=true
 
-        # Local Dashboard Router
-        - traefik.http.routers.traefik-local.rule=Host(`${TRAEFIK_LOCAL_HOSTNAME:-disabled.local}`)
-        - traefik.http.routers.traefik-local.entrypoints=https
-        - traefik.http.routers.traefik-local.tls=true
-        - traefik.http.routers.traefik-local.service=api@internal
-        - traefik.http.routers.traefik-local.priority=100
-
-        # Cloud Dashboard Router
-        - traefik.http.routers.traefik-cloud.rule=Host(`${TRAEFIK_CLOUD_HOSTNAME:-disabled.local}`)
-        - traefik.http.services.traefik-cloud.loadbalancer.server.port=8080
-        - traefik.http.routers.traefik-cloud.service=api@internal
-        - traefik.http.routers.traefik-cloud.tls=${TRAEFIK_TLS_ENABLED}
-        - traefik.http.routers.traefik-cloud.tls.certresolver=${TRAEFIK_RESOLVER_NAME:-mydnschallenge}
-        - traefik.http.routers.traefik-cloud.entrypoints=https
-        - traefik.http.routers.traefik-cloud.middlewares=keycloakopenid-trusted-client
+        # Dashboard Router
+        - traefik.http.routers.traefik.rule=Host(`${TRAEFIK_HOSTNAME}`)
+        - traefik.http.services.traefik.loadbalancer.server.port=8080
+        - traefik.http.routers.traefik.entrypoints=${TRAEFIK_ENTRYPOINT}
+        - traefik.http.routers.traefik.tls=${TRAEFIK_TLS_ENABLED}
+        - traefik.http.routers.traefik.tls.certresolver=${TRAEFIK_RESOLVER_NAME}
+        - traefik.http.routers.traefik.service=api@internal
+        - traefik.http.routers.traefik.middlewares=keycloakopenid-trusted-client
+        - traefik.http.routers.traefik.priority=100
 
         # Generic Middlewares
         - traefik.http.middlewares.https-redirect.redirectscheme.scheme=https
@@ -116,7 +110,7 @@ services:
         - traefik.http.middlewares.keycloakopenid-trusted-client.plugin.keycloakopenid.TokenCookieName=AUTH_TOKEN_TRUSTED
 
         # Basic OAuth Callback Router
-        - traefik.http.routers.keycloak-basic-callback.rule=Host(`${TRAEFIK_KEYCLOAK_CALLBACK_HOSTNAME}`) && Path(`/oauth/basic/callback`)
+        - traefik.http.routers.keycloak-basic-callback.rule=Host(`${TRAEFIK_HOSTNAME}`) && Path(`/oauth/basic/callback`)
         - traefik.http.routers.keycloak-basic-callback.entrypoints=https
         - traefik.http.routers.keycloak-basic-callback.tls=true
         - traefik.http.routers.keycloak-basic-callback.service=noop@internal
@@ -124,7 +118,7 @@ services:
         - traefik.http.routers.keycloak-basic-callback.priority=200
 
         # Trusted OAuth Callback Router
-        - traefik.http.routers.keycloak-trusted-callback.rule=Host(`${TRAEFIK_KEYCLOAK_CALLBACK_HOSTNAME}`) && Path(`/oauth/trusted/callback`)
+        - traefik.http.routers.keycloak-trusted-callback.rule=Host(`${TRAEFIK_HOSTNAME}`) && Path(`/oauth/trusted/callback`)
         - traefik.http.routers.keycloak-trusted-callback.entrypoints=https
         - traefik.http.routers.keycloak-trusted-callback.tls=true
         - traefik.http.routers.keycloak-trusted-callback.service=noop@internal
@@ -133,9 +127,10 @@ services:
 
         # Generic Routers
         - traefik.http.routers.generic-https-redirect.entrypoints=http
-        - traefik.http.routers.generic-https-redirect.rule=HostRegexp(`^.+$$`) && !Host(`${TRAEFIK_LOCAL_HOSTNAME}`) && !Host(`${TRAEFIK_CLOUD_HOSTNAME}`)
+        - traefik.http.routers.generic-https-redirect.rule=HostRegexp(`^.+$$`) && !Host(`${TRAEFIK_HOSTNAME}`)
         - traefik.http.routers.generic-https-redirect.priority=1
         - traefik.http.routers.generic-https-redirect.middlewares=${TRAEFIK_REDIRECT_MIDDLEWARE:-}
+
 networks:
   traefik-public:
     external: true

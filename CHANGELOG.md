@@ -15,6 +15,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+- Merge Traefik cloud and local dashboards [fosten]
 - Configure local HTTPS support with custom TLS certificates [fosten]
 - Configure startup grace period for Etherpad health check [fosten]
 - Configure Dozzle Keycloak [fosten]
