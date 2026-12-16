@@ -1,6 +1,12 @@
 services:
   tt-rss:
     image: ghcr.io/tt-rss/tt-rss:latest
+    command:
+      - /bin/sh
+      - -c
+      - |
+        apk add --no-cache curl
+        exec /opt/tt-rss/startup.sh
     environment:
       TTRSS_DB_TYPE: ${TTRSS_DB_TYPE:-pgsql}
       TTRSS_DB_HOST: ${TTRSS_POSTGRES_HOST}
