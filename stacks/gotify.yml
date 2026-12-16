@@ -7,6 +7,15 @@ services:
       - ${HOME}/gotify/gotify_data:/app/data
     environment:
       GOTIFY_DEFAULTUSER_PASS: ${GOTIFY_DEFAULTUSER_PASS}
+      GOTIFY_OIDC_ENABLED: "true"
+      GOTIFY_OIDC_ISSUER: https://${KC_HOSTNAME}/realms/${KC_REALM}
+      GOTIFY_OIDC_CLIENTID: ${GOTIFY_OIDC_CLIENTID}
+      GOTIFY_OIDC_CLIENTSECRET: ${GOTIFY_OIDC_CLIENTSECRET}
+      GOTIFY_OIDC_REDIRECTURL: https://${GOTIFY_HOSTNAME}/auth/oidc/callback
+      GOTIFY_OIDC_AUTOREGISTER: "true"
+      GOTIFY_OIDC_USERNAMECLAIM: preferred_username
+      GOTIFY_OIDC_IDP_NAME: Keycloak
+      GOTIFY_OIDC_SCOPES: openid,profile,email
     deploy:
       replicas: 1
       placement:
