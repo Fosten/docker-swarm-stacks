@@ -15,6 +15,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+- Enable postiz-net network and configure Temporal env vars [fosten]
 - Configure Postiz Keycloak [fosten]
 - Configure WUD Keycloak [fosten]
 - Configure WUD_WATCHER_LOCAL_WATCHDIGESTDEFAULT env var [fosten]
