@@ -15,6 +15,11 @@ services:
       WUD_AUTH_OIDC_KEYCLOAK_DISCOVERY: https://${KC_HOSTNAME}/realms/${KC_REALM}/.well-known/openid-configuration
       WUD_AUTH_OIDC_KEYCLOAK_USERNAMECLAIM: preferred_username # or email
       WUD_AUTH_OIDC_KEYCLOAK_REDIRECT: "true" # optional (to skip internal login page)
+      WUD_TRIGGER_APPRISE_LOCAL_URL: https://${APPRISE_HOSTNAME}
+      WUD_TRIGGER_APPRISE_LOCAL_CONFIG: ${WUD_APPRISE_CONFIG_KEY}
+      WUD_TRIGGER_APPRISE_LOCAL_TAG: ${WUD_APPRISE_TAG}
+      WUD_TRIGGER_APPRISE_LOCAL_SIMPLETITLE: "WUD: $${container.name}"
+
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
     deploy:

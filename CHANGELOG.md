@@ -15,6 +15,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+- Configure WUD trigger for Apprise [fosten]
 - Install curl inside tt-rss container [fosten]
 - Configure Gotify Keycloak [fosten]
 - Enable postiz-net network and configure Temporal env vars [fosten]
