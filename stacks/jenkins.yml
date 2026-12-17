@@ -6,7 +6,7 @@ services:
     user: root
     networks:
       - traefik-public
-      - traefik-jenkins
+      - jenkins-net
     privileged: true
     volumes:
       - ${HOME}/jenkins:/var/jenkins_home
@@ -27,7 +27,7 @@ services:
     image: jenkins/ssh-agent:jdk21
     user: root
     networks:
-      - traefik-jenkins
+      - jenkins-net
     privileged: true
     expose:
       - 22
@@ -44,5 +44,5 @@ services:
 networks:
   traefik-public:
     external: true
-  traefik-jenkins:
+  jenkins-net:
     driver: overlay

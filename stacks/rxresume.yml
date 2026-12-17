@@ -3,7 +3,7 @@ services:
     image: amruthpillai/reactive-resume:v6
     networks:
       - traefik-public
-      - traefik-rxresume
+      - rxresume-net
     volumes:
       - ${HOME}/rxresume/data:/app/apps/web/data
     environment:
@@ -45,7 +45,7 @@ services:
     command: server /data --console-address :9001
     networks:
       - traefik-public
-      - traefik-rxresume
+      - rxresume-net
     volumes:
       - ${HOME}/minio/data:/data
     environment:
@@ -75,5 +75,5 @@ services:
 networks:
   traefik-public:
     external: true
-  traefik-rxresume:
+  rxresume-net:
     driver: overlay

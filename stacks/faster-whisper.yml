@@ -9,7 +9,7 @@ services:
       WHISPER_LANG: ${FASTER_WHISPER_LANG:-en}
       WHISPER_BEAM: ${FASTER_WHISPER_BEAM:-1}
     networks:
-      - traefik-public
+      - ai-net
     volumes:
       - ${HOME}/faster-whisper/data:/config
     deploy:
@@ -21,5 +21,5 @@ services:
         - traefik.enable=false
 
 networks:
-  traefik-public:
+  ai-net:
     external: true

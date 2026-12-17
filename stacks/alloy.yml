@@ -12,6 +12,7 @@ services:
       ALLOY_DEPLOY_MODE: docker
     networks:
       - traefik-public
+      - grafana-net
     volumes:
       - ${HOME}/alloy/config.alloy:/etc/alloy/config.alloy:ro
       - ${HOME}/alloy/data:/alloy-data
@@ -30,4 +31,6 @@ services:
 
 networks:
   traefik-public:
+    external: true
+  grafana-net:
     external: true

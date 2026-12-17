@@ -4,6 +4,7 @@ services:
     command: ["-target=all", "-config.file=/etc/mimir/mimir.yaml"]
     networks:
       - traefik-public
+      - grafana-net
     volumes:
       - ${HOME}/mimir/mimir.yaml:/etc/mimir/mimir.yaml
     deploy:
@@ -21,4 +22,6 @@ services:
 
 networks:
   traefik-public:
+    external: true
+  grafana-net:
     external: true

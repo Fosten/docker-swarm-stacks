@@ -3,7 +3,7 @@ services:
     image: grafana/tempo:latest
     command: -config.file=/etc/tempo/config.yaml
     networks:
-      - traefik-public
+      - grafana-net
     volumes:
       - ${HOME}/tempo/config.yaml:/etc/tempo/config.yaml:ro
       - ${HOME}/tempo/data:/var/tempo
@@ -16,5 +16,5 @@ services:
         - traefik.enable=false
 
 networks:
-  traefik-public:
+  grafana-net:
     external: true

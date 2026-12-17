@@ -15,6 +15,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+- Enable grafana-net, jenkins-net, matomo-net, rxresume-net traefik networks [fosten]
 - Move Grafana configuration to env vars [fosten]
 - Enable prometheus-net and configure PROMETHEUS_APP_UID PROMETHEUS_APP_GID env vars [fosten]
 - Enable WUD_TRIGGER_GOTIFY_LOCAL_ONCE env var [fosten]

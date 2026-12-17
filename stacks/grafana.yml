@@ -4,6 +4,7 @@ services:
     user: "0"
     networks:
       - traefik-public
+      - grafana-net
     environment:
       GF_SECURITY_ADMIN_PASSWORD: ${GF_SECURITY_ADMIN_PASSWORD}
       GF_DATABASE_TYPE: ${GF_DATABASE_TYPE}
@@ -48,4 +49,6 @@ services:
 
 networks:
   traefik-public:
+    external: true
+  grafana-net:
     external: true

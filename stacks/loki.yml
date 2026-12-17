@@ -7,6 +7,7 @@ services:
       - "-auth.enabled=false"
     networks:
       - traefik-public
+      - grafana-net
     volumes:
       - ${HOME}/loki/local-config.yaml:/etc/loki/local-config.yaml:ro
       - ${HOME}/loki/data:/loki
@@ -25,4 +26,6 @@ services:
 
 networks:
   traefik-public:
+    external: true
+  grafana-net:
     external: true
