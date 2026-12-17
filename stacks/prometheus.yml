@@ -1,6 +1,7 @@
 services:
   prometheus:
     image: prom/prometheus:v3
+    user: ${PROMETHEUS_APP_UID}:${PROMETHEUS_APP_GID}
     command:
       - --config.file=/etc/prometheus/prometheus.yml
       - --storage.tsdb.path=/prometheus
@@ -8,6 +9,7 @@ services:
       - --web.listen-address=:9090
     networks:
       - traefik-public
+      - prometheus-net
     volumes:
       - ${HOME}/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml
       - ${HOME}/prometheus/rules.yml:/etc/prometheus/rules.yml:ro
@@ -32,7 +34,7 @@ services:
     volumes:
       - /:/host:ro,rslave
     networks:
-      - traefik-public
+      - prometheus-net
     deploy:
       mode: global
       placement:
@@ -43,11 +45,12 @@ services:
 
   alertmanager:
     image: prom/alertmanager:v0
+    user: ${PROMETHEUS_APP_UID}:${PROMETHEUS_APP_GID}
     command:
       - --config.file=/etc/alertmanager/alertmanager.yml
       - --storage.path=/alertmanager
     networks:
-      - traefik-public
+      - prometheus-net
     volumes:
       - ${HOME}/prometheus/alertmanager.yml:/etc/alertmanager/alertmanager.yml:ro
       - ${HOME}/prometheus/alertmanager-data:/alertmanager
@@ -62,3 +65,5 @@ services:
 networks:
   traefik-public:
     external: true
+  prometheus-net:
+    driver: overlay
