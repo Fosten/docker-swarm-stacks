@@ -15,6 +15,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+- Enable WUD_TRIGGER_GOTIFY_LOCAL_ONCE env var [fosten]
 - Configure WUD trigger for Apprise [fosten]
 - Install curl inside tt-rss container [fosten]
 - Configure Gotify Keycloak [fosten]
