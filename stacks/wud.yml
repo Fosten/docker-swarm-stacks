@@ -17,7 +17,7 @@ services:
       WUD_TRIGGER_APPRISE_LOCAL_CONFIG: ${WUD_APPRISE_CONFIG_KEY}
       WUD_TRIGGER_APPRISE_LOCAL_TAG: ${WUD_APPRISE_TAG}
       WUD_TRIGGER_APPRISE_LOCAL_SIMPLETITLE: "WUD: $${container.name}"
-      WUD_TRIGGER_GOTIFY_LOCAL_ONCE: "true"
+      WUD_TRIGGER_APPRISE_LOCAL_ONCE: "true"
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
     deploy:
