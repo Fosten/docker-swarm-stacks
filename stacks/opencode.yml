@@ -1,16 +1,25 @@
 services:
   opencode:
     image: ghcr.io/anomalyco/opencode:2.5.1
+    user: "${OPENCODE_UID}:${OPENCODE_GID}"
     working_dir: /workspace
     command: ["serve", "--hostname", "0.0.0.0", "--port", "3000"]
     environment:
+      HOME: ${HOME}
+      XDG_CONFIG_HOME: ${HOME}/.config
+      XDG_DATA_HOME: ${HOME}/.local/share
+      XDG_STATE_HOME: ${HOME}/.local/state
+      XDG_CACHE_HOME: ${HOME}/.cache
       OPENCODE_PASSWORD: ${OPENCODE_PASSWORD}
     networks:
       - traefik-public
       - ai-net
     volumes:
       - ${HOME}/opencode/workspace:/workspace
-      - ${HOME}/opencode/config/opencode.jsonc:/root/.config/opencode/opencode.jsonc:ro
+      - ${HOME}/opencode/config:${HOME}/.config/opencode
+      - ${HOME}/opencode/data:${HOME}/.local/share/opencode
+      - ${HOME}/opencode/state:${HOME}/.local/state/opencode
+      - ${HOME}/opencode/cache:${HOME}/.cache/opencode
     deploy:
       replicas: 1
       placement:
