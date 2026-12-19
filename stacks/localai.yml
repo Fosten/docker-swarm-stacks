@@ -5,10 +5,17 @@ services:
       TZ: ${LOCALAI_TZ}
       DEBUG: "false"
       MODELS_PATH: /models
+      LOCALAI_AUTH: "true"
+      LOCALAI_BASE_URL: https://${LOCALAI_HOSTNAME}
+      LOCALAI_OIDC_ISSUER: https://${KC_HOSTNAME}/realms/${KC_REALM}
+      LOCALAI_OIDC_CLIENT_ID: ${LOCALAI_OIDC_CLIENT_ID}
+      LOCALAI_OIDC_CLIENT_SECRET: ${LOCALAI_OIDC_CLIENT_SECRET}
+      LOCALAI_ADMIN_EMAIL: ${LOCALAI_ADMIN_EMAIL}
     volumes:
       - ${HOME}/localai/models:/models
       - ${HOME}/localai/data:/data
     networks:
+      - traefik-public
       - ai-net
     healthcheck:
       test:
@@ -29,8 +36,15 @@ services:
         reservations:
           memory: ${LOCALAI_MEMORY_RESERVATION:-512M}
       labels:
-        - traefik.enable=false
+        - traefik.enable=true
+        - traefik.http.routers.localai.rule=Host(`${LOCALAI_HOSTNAME}`)
+        - traefik.http.services.localai.loadbalancer.server.port=8080
+        - traefik.http.routers.localai.entrypoints=${TRAEFIK_ENTRYPOINT}
+        - traefik.http.routers.localai.tls=${TRAEFIK_TLS_ENABLED}
+        - traefik.http.routers.localai.tls.certresolver=${TRAEFIK_RESOLVER_NAME}
 
 networks:
+  traefik-public:
+    external: true
   ai-net:
     external: true

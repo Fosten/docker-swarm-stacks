@@ -15,6 +15,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+- Enable LocalAI Traefik routing and Keycloak OIDC authentication [fosten]
 - Run OpenCode as non-root user, enable persistent data storage [fosten]
 - Change env var to WUD_TRIGGER_APPRISE_LOCAL_ONCE, enable persistent storage [fosten]
 - Enable grafana-net, jenkins-net, matomo-net, rxresume-net traefik networks [fosten]
