@@ -13,9 +13,9 @@ services:
       LOCALAI_ADMIN_EMAIL: ${LOCALAI_ADMIN_EMAIL}
       LOCALAI_BACKENDS_PATH: /backends
     volumes:
-      - ${HOME}/localai/models:/models
-      - ${HOME}/localai/data:/data
-      - ${HOME}/localai/backends:/backends
+      - ${PI8_NVME:-$HOME}/localai/models:/models
+      - ${PI8_NVME:-$HOME}/localai/data:/data
+      - ${PI8_NVME:-$HOME}/localai/backends:/backends
     networks:
       - traefik-public
       - ai-net
