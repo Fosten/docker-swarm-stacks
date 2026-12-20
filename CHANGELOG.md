@@ -15,6 +15,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+- Enable LocalAI persistent storge for backends [fosten]
 - Configure Open WebUI for LocalAI base url [fosten]
 - Enable LocalAI Traefik routing and Keycloak OIDC authentication [fosten]
 - Run OpenCode as non-root user, enable persistent data storage [fosten]

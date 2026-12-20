@@ -11,9 +11,11 @@ services:
       LOCALAI_OIDC_CLIENT_ID: ${LOCALAI_OIDC_CLIENT_ID}
       LOCALAI_OIDC_CLIENT_SECRET: ${LOCALAI_OIDC_CLIENT_SECRET}
       LOCALAI_ADMIN_EMAIL: ${LOCALAI_ADMIN_EMAIL}
+      LOCALAI_BACKENDS_PATH: /backends
     volumes:
       - ${HOME}/localai/models:/models
       - ${HOME}/localai/data:/data
+      - ${HOME}/localai/backends:/backends
     networks:
       - traefik-public
       - ai-net
