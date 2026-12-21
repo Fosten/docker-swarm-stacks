@@ -15,6 +15,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+- Advertise Tailscale local routes [fosten]
 - Add Dnsmasq [fosten]
 - Enable LocalAI persistent storge for backends [fosten]
 - Configure Open WebUI for LocalAI base url [fosten]

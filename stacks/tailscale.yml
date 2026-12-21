@@ -14,11 +14,17 @@ services:
       TS_EXTRA_ARGS: ${TS_EXTRA_ARGS1} ${TS_EXTRA_ARGS2} ${TS_EXTRA_ARGS3}
       TS_STATE_DIR: /var/lib/tailscale
       TS_USERSPACE: "false"
+      TS_ROUTES: '{{if eq .Node.Hostname "${TS_LOCAL_HOSTNAME}"}}${TS_LOCAL_ROUTES}{{end}}'
+      TS_AUTH_ONCE: "true"
     volumes:
       - ${HOME}/tailscale/state:/var/lib/tailscale
       - /dev/net/tun:/dev/net/tun
     deploy:
       mode: global
+      update_config:
+        parallelism: 1
+        delay: 15s
+        order: start-first
       placement:
         constraints: [node.platform.os == linux]
       labels:
