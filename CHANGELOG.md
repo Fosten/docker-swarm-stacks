@@ -15,6 +15,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+- Persist Faster-Whisper and Piper config via env var [fosten]
 - Advertise Tailscale local routes [fosten]
 - Add Dnsmasq [fosten]
 - Enable LocalAI persistent storge for backends [fosten]
