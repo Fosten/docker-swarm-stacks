@@ -15,6 +15,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+- Bump Audiobookshelf to v3 tag, add Vaultwarden local SSO env vars [fosten]
 - Persist Faster-Whisper and Piper config via env var [fosten]
 - Advertise Tailscale local routes [fosten]
 - Add Dnsmasq [fosten]
