@@ -1,6 +1,6 @@
 services:
   opencode:
-    image: ghcr.io/anomalyco/opencode:2.5.1
+    image: ghcr.io/anomalyco/opencode:2.6.6
     user: "${OPENCODE_UID}:${OPENCODE_GID}"
     working_dir: /workspace
     command: ["serve", "--hostname", "0.0.0.0", "--port", "3000"]
