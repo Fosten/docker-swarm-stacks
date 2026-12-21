@@ -1,5 +1,3 @@
-version: '3.9'
-
 services:
   sphinx1:
     image: sphinxdoc/sphinx:latest

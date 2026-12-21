@@ -1,5 +1,3 @@
-version: '3.9'
-
 services:
   nginx1:
     image: nginx:1
