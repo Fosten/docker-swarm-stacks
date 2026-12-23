@@ -32,13 +32,13 @@ services:
       replicas: 1
       placement:
         constraints:
-          - node.labels.type == happyapp
+          - node.labels.type == ${STACK_PARAM}
       labels:
         - traefik.http.routers.rxresume.rule=Host(`${RXRESUME_HOSTNAME}`)
         - traefik.http.services.rxresume.loadbalancer.server.port=3000
-        - traefik.http.routers.rxresume.entrypoints=https
-        - traefik.http.routers.rxresume.tls=true
-        - traefik.http.routers.rxresume.tls.certresolver=mydnschallenge
+        - traefik.http.routers.rxresume.entrypoints=${TRAEFIK_ENTRYPOINT}
+        - traefik.http.routers.rxresume.tls=${TRAEFIK_TLS_ENABLED}
+        - traefik.http.routers.rxresume.tls.certresolver=${TRAEFIK_RESOLVER_NAME}
 
   minio:
     image: alpine/minio:RELEASE.2025-10-15T17-29-55Z
@@ -57,20 +57,20 @@ services:
       replicas: 1
       placement:
         constraints:
-          - node.labels.type == happyapp
+          - node.labels.type == ${STACK_PARAM}
       labels:
         - traefik.http.routers.minio-api.rule=Host(`${MINIO_API_HOSTNAME}`)
         - traefik.http.services.minio-api.loadbalancer.server.port=9000
-        - traefik.http.routers.minio-api.entrypoints=https
+        - traefik.http.routers.minio-api.entrypoints=${TRAEFIK_ENTRYPOINT}
+        - traefik.http.routers.minio-api.tls=${TRAEFIK_TLS_ENABLED}
+        - traefik.http.routers.minio-api.tls.certresolver=${TRAEFIK_RESOLVER_NAME}
         - traefik.http.routers.minio-api.service=minio-api
-        - traefik.http.routers.minio-api.tls=true
-        - traefik.http.routers.minio-api.tls.certresolver=mydnschallenge
         - traefik.http.routers.minio-gui.rule=Host(`${MINIO_GUI_HOSTNAME}`)
         - traefik.http.services.minio-gui.loadbalancer.server.port=9001
-        - traefik.http.routers.minio-gui.entrypoints=https
+        - traefik.http.routers.minio-gui.entrypoints=${TRAEFIK_ENTRYPOINT}
+        - traefik.http.routers.minio-gui.tls=${TRAEFIK_TLS_ENABLED}
+        - traefik.http.routers.minio-gui.tls.certresolver=${TRAEFIK_RESOLVER_NAME}
         - traefik.http.routers.minio-gui.service=minio-gui
-        - traefik.http.routers.minio-gui.tls=true
-        - traefik.http.routers.minio-gui.tls.certresolver=mydnschallenge
 
 networks:
   traefik-public:

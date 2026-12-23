@@ -25,9 +25,10 @@ services:
       labels:
         - traefik.enable=true
         - traefik.http.routers.netdata.rule=Host(`${NETDATA_HOSTNAME}`)
-        - traefik.http.routers.netdata.entrypoints=https
-        - traefik.http.routers.netdata.tls.certresolver=mydnschallenge
-        - traefik.http.services.web.loadbalancer.server.port=19999
+        - traefik.http.services.netdata.loadbalancer.server.port=19999
+        - traefik.http.routers.netdata.entrypoints=${TRAEFIK_ENTRYPOINT}
+        - traefik.http.routers.netdata.tls=${TRAEFIK_TLS_ENABLED}
+        - traefik.http.routers.netdata.tls.certresolver=${TRAEFIK_RESOLVER_NAME}       
         - traefik.http.routers.netdata.middlewares=keycloakopenid-trusted-client
 
   netdata-client:
