@@ -1,12 +1,10 @@
-version: '3.9'
-
 services:
   netdata-central:
     image: netdata/netdata:v2
     hostname: control
     networks:
       - traefik-public
-      - traefik-netdata
+      - netdata-net
     environment:
       PGID: 999
     volumes:
@@ -23,7 +21,7 @@ services:
       replicas: 1
       placement:
         constraints:
-          - node.labels.type == proxy13
+          - node.labels.type == ${STACK_PARAM}
       labels:
         - traefik.enable=true
         - traefik.http.routers.netdata.rule=Host(`${NETDATA_HOSTNAME}`)
@@ -40,7 +38,7 @@ services:
     depends_on:
       - netdata-central
     networks:
-      - traefik-netdata
+      - netdata-net
     environment:
       PGID: 999
     volumes:
@@ -58,7 +56,7 @@ services:
       placement:
         constraints:
         - node.platform.os == linux
-        - node.labels.type != proxy13
+        - node.labels.type != ${STACK_PARAM}
       labels:
         - traefik.enable=false
 
@@ -69,5 +67,5 @@ volumes:
 networks:
   traefik-public:
     external: true
-  traefik-netdata:
+  netdata-net:
     driver: overlay
