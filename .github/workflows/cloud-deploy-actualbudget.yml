@@ -1,11 +1,11 @@
 name: Cloud Deploy Actual Budget CD
 
 on:
-  push:
-    branches:
-      - main
-    paths:
-      - "stacks/actualbudget.yml"
+#  push:
+#    branches:
+#      - main
+#    paths:
+#      - "stacks/actualbudget.yml"
   workflow_dispatch:
 
 jobs:

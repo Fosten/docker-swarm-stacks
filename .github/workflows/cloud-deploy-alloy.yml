@@ -1,11 +1,11 @@
 name: Cloud Deploy Alloy CD
 
 on:
-  push:
-    branches:
-      - main
-    paths:
-      - "stacks/alloy.yml"
+#  push:
+#    branches:
+#      - main
+#    paths:
+#      - "stacks/alloy.yml"
   workflow_dispatch:
 
 jobs:

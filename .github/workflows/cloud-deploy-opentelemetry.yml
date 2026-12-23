@@ -1,11 +1,11 @@
 name: Cloud Deploy OpenTelemetry CD
 
 on:
-  push:
-    branches:
-      - main
-    paths:
-      - "stacks/opentelemetry.yml"
+#  push:
+#    branches:
+#      - main
+#    paths:
+#      - "stacks/opentelemetry.yml"
   workflow_dispatch:
 
 jobs:

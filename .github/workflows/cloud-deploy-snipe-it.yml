@@ -1,11 +1,11 @@
 name: Cloud Deploy Snipe-IT CD
 
 on:
-  push:
-    branches:
-      - main
-    paths:
-      - "stacks/snipe-it.yml"
+#  push:
+#    branches:
+#      - main
+#    paths:
+#      - "stacks/snipe-it.yml"
   workflow_dispatch:
 
 jobs:

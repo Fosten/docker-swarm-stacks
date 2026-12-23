@@ -1,11 +1,11 @@
 name: Cloud Deploy Tempo CD
 
 on:
-  push:
-    branches:
-      - main
-    paths:
-      - "stacks/tempo.yml"
+#  push:
+#    branches:
+#      - main
+#    paths:
+#      - "stacks/tempo.yml"
   workflow_dispatch:
 
 jobs:

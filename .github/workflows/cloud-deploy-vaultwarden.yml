@@ -1,11 +1,11 @@
 name: Cloud Deploy Vaultwarden CD
 
 on:
-  push:
-    branches:
-      - main
-    paths:
-      - "stacks/vaultwarden.yml"
+#  push:
+#    branches:
+#      - main
+#    paths:
+#      - "stacks/vaultwarden.yml"
   workflow_dispatch:
 
 jobs:

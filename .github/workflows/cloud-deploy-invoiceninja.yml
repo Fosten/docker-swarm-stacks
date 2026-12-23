@@ -1,11 +1,11 @@
 name: Cloud Deploy Invoice Ninja CD
 
 on:
-  push:
-    branches:
-      - main
-    paths:
-      - "stacks/invoiceninja.yml"
+#  push:
+#    branches:
+#      - main
+#    paths:
+#      - "stacks/invoiceninja.yml"
   workflow_dispatch:
 
 jobs:

@@ -15,6 +15,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+- Disable cloud workflows on push if local workflow exists [fosten]
 - Refactor netdata to support multi-environment deployments [fosten]
 - Bump OpenCode from 2.5.1 to 2.6.6 [fosten]
 - Bump Audiobookshelf to v3 tag, add Vaultwarden local SSO env vars [fosten]

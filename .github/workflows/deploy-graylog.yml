@@ -1,11 +1,11 @@
 name: Deploy Graylog CD
 
 on:
-  push:
-    branches:
-      - main
-    paths:
-      - "stacks/graylog.yml"
+#  push:
+#    branches:
+#      - main
+#    paths:
+#      - "stacks/graylog.yml"
   workflow_dispatch:
 
 jobs:

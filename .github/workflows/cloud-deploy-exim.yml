@@ -1,11 +1,11 @@
 name: Cloud Deploy Exim CD
 
 on:
-  push:
-    branches:
-      - main
-    paths:
-      - "stacks/exim.yml"
+#  push:
+#    branches:
+#      - main
+#    paths:
+#      - "stacks/exim.yml"
   workflow_dispatch:
 
 jobs:

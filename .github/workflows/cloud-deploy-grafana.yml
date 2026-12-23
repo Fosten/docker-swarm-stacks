@@ -1,11 +1,11 @@
 name: Cloud Deploy Grafana CD
 
 on:
-  push:
-    branches:
-      - main
-    paths:
-      - "stacks/grafana.yml"
+#  push:
+#    branches:
+#      - main
+#    paths:
+#      - "stacks/grafana.yml"
   workflow_dispatch:
 
 jobs:

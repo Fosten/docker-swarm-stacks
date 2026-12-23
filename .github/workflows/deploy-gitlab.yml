@@ -1,11 +1,11 @@
 name: Deploy GitLab CD
 
 on:
-  push:
-    branches:
-      - main
-    paths:
-      - "stacks/gitlab.yml"
+#  push:
+#    branches:
+#      - main
+#    paths:
+#      - "stacks/gitlab.yml"
   workflow_dispatch:
 
 jobs:

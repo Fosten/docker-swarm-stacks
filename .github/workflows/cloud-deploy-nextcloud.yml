@@ -1,11 +1,11 @@
 name: Cloud Deploy Nextcloud CD
 
 on:
-  push:
-    branches:
-      - main
-    paths:
-      - "stacks/nextcloud.yml"
+#  push:
+#    branches:
+#      - main
+#    paths:
+#      - "stacks/nextcloud.yml"
   workflow_dispatch:
 
 jobs:

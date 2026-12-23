@@ -1,11 +1,11 @@
 name: Cloud Deploy Etherpad CD
 
 on:
-  push:
-    branches:
-      - main
-    paths:
-      - "stacks/etherpad.yml"
+#  push:
+#    branches:
+#      - main
+#    paths:
+#      - "stacks/etherpad.yml"
   workflow_dispatch:
 
 jobs:
