@@ -15,6 +15,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+- Pin llama-cpp to image tag server-v1.2.0 [fosten]
 - Disable cloud workflows on push if local workflow exists [fosten]
 - Refactor netdata to support multi-environment deployments [fosten]
 - Bump OpenCode from 2.5.1 to 2.6.6 [fosten]

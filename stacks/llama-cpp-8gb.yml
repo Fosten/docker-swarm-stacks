@@ -1,6 +1,6 @@
 services:
   llama-cpp-8gb:
-    image: ghcr.io/ggml-org/llama.cpp:server
+    image: ghcr.io/ggml-org/llama.cpp:server-v1.2.0
     networks:
       - ai-net
     environment:
