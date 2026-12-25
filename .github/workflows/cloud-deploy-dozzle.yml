@@ -1,11 +1,11 @@
 name: Cloud Deploy Dozzle CD
 
 on:
-  push:
-    branches:
-      - main
-    paths:
-      - "stacks/dozzle.yml"
+#  push:
+#    branches:
+#      - main
+#    paths:
+#      - "stacks/dozzle.yml"
   workflow_dispatch:
 
 jobs:

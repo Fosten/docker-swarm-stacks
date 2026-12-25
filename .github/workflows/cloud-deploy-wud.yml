@@ -1,11 +1,11 @@
 name: Cloud Deploy WUD CD
 
 on:
-  push:
-    branches:
-      - main
-    paths:
-      - "stacks/wud.yml"
+#  push:
+#    branches:
+#      - main
+#    paths:
+#      - "stacks/wud.yml"
   workflow_dispatch:
 
 jobs:

@@ -1,11 +1,11 @@
 name: Cloud Deploy Portainer CD
 
 on:
-  push:
-    branches:
-      - main
-    paths:
-      - "stacks/portainer.yml"
+#  push:
+#    branches:
+#      - main
+#    paths:
+#      - "stacks/portainer.yml"
   workflow_dispatch:
 
 jobs:

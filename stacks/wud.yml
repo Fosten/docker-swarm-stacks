@@ -1,26 +1,37 @@
 services:
   wud:
     image: getwud/wud:9
+    dns:
+      - 100.100.100.100
+      - 8.8.8.8
     networks:
       - traefik-public
     environment:
       WUD_AUTH_ADMIN_USER: ${WUD_AUTH_ADMIN_USER}
       WUD_AUTH_ADMIN_PASSWORD: ${WUD_AUTH_ADMIN_PASSWORD}
+      # Local Swarm
       WUD_WATCHER_SWARM_LOCAL_SOCKET: /var/run/docker.sock
       WUD_WATCHER_SWARM_LOCAL_WATCHBYDEFAULT: "true"
       WUD_WATCHER_SWARM_LOCAL_WATCHDIGESTDEFAULT: "true"
+      # Cloud Swarm (via Tailscale + docker-socket-proxy)
+      WUD_WATCHER_SWARM_CLOUD_HOST: ${TS_HOSTNAME_1}
+      WUD_WATCHER_SWARM_CLOUD_PORT: 2375
+      WUD_WATCHER_SWARM_CLOUD_WATCHBYDEFAULT: "true"
+      WUD_WATCHER_SWARM_CLOUD_WATCHDIGESTDEFAULT: "true"
+      # Single Apprise Batch Trigger
+      WUD_TRIGGER_APPRISE_LOCAL_URL: https://${APPRISE_HOSTNAME}
+      WUD_TRIGGER_APPRISE_LOCAL_CONFIG: ${WUD_APPRISE_CONFIG_KEY}
+      WUD_TRIGGER_APPRISE_LOCAL_TAG: ${WUD_APPRISE_TAG}
+      WUD_TRIGGER_APPRISE_LOCAL_BATCHTITLE: "WUD: $${containers.length} updates available"
+      WUD_TRIGGER_APPRISE_LOCAL_ONCE: "true"
+      WUD_TRIGGER_APPRISE_LOCAL_MODE: "batch"
+      WUD_TRIGGER_APPRISE_LOCAL_ONDIGEST: "false"
+      # OIDC Keycloak
       WUD_AUTH_OIDC_KEYCLOAK_CLIENTID: ${WUD_AUTH_OIDC_KEYCLOAK_CLIENTID}
       WUD_AUTH_OIDC_KEYCLOAK_CLIENTSECRET: ${WUD_AUTH_OIDC_KEYCLOAK_CLIENTSECRET}
       WUD_AUTH_OIDC_KEYCLOAK_DISCOVERY: https://${KC_HOSTNAME}/realms/${KC_REALM}/.well-known/openid-configuration
       WUD_AUTH_OIDC_KEYCLOAK_USERNAMECLAIM: preferred_username # or email
       WUD_AUTH_OIDC_KEYCLOAK_REDIRECT: "true" # optional (to skip internal login page)
-      WUD_TRIGGER_APPRISE_LOCAL_URL: https://${APPRISE_HOSTNAME}
-      WUD_TRIGGER_APPRISE_LOCAL_CONFIG: ${WUD_APPRISE_CONFIG_KEY}
-      WUD_TRIGGER_APPRISE_LOCAL_TAG: ${WUD_APPRISE_TAG}
-      WUD_TRIGGER_APPRISE_LOCAL_SIMPLETITLE: "WUD: $${container.name}"
-      WUD_TRIGGER_APPRISE_LOCAL_ONCE: "true"
-      WUD_TRIGGER_APPRISE_LOCAL_MODE: "batch"
-      WUD_TRIGGER_APPRISE_LOCAL_ONDIGEST: "false"
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
       - ${HOME}/wud/store:/store

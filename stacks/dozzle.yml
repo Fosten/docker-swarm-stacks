@@ -1,6 +1,9 @@
 services:
   dozzle:
     image: amir20/dozzle:v11
+    dns:
+      - 100.100.100.100
+      - 8.8.8.8
     networks:
       - traefik-public
       - dozzle-mesh
@@ -8,10 +11,11 @@ services:
       DOZZLE_MODE: swarm
       DOZZLE_NO_ANALYTICS: "true"
       DOZZLE_HOSTNAME: "{{.Node.Hostname}}"
+      DOZZLE_REMOTE_AGENT: ${TS_HOSTNAME_1}:7007,${TS_HOSTNAME_2}:7007,${TS_HOSTNAME_3}:7007,${TS_HOSTNAME_4}:7007,${TS_HOSTNAME_5}:7007,${TS_HOSTNAME_6}:7007,${TS_HOSTNAME_7}:7007
       DOZZLE_AUTH_PROVIDER: oidc
       DOZZLE_AUTH_OIDC_ISSUER: https://${KC_HOSTNAME}/realms/${KC_REALM}
-      DOZZLE_AUTH_OIDC_CLIENT_ID: ${DOZZLE_OIDC_CLIENT_ID}
-      DOZZLE_AUTH_OIDC_CLIENT_SECRET: ${DOZZLE_OIDC_CLIENT_SECRET}
+      DOZZLE_AUTH_OIDC_CLIENT_ID: ${DOZZLE_AUTH_OIDC_CLIENT_ID}
+      DOZZLE_AUTH_OIDC_CLIENT_SECRET: ${DOZZLE_AUTH_OIDC_CLIENT_SECRET}
       DOZZLE_AUTH_OIDC_NAME: Keycloak
       DOZZLE_AUTH_TTL: 8h
     volumes:

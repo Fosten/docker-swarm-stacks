@@ -193,9 +193,9 @@ Database backup functionality is included. See the [Backup Guide](docs/BACKUP.md
 <!-- DOZZLE AGENT -->
 [dozzle-agent-logo]: https://img.shields.io/badge/Dozzle_Agent-log_shipper-F39C12?logo=docker&logoColor=white
 [dozzle-agent-stack]: https://github.com/Fosten/docker-swarm-stacks/blob/main/stacks/dozzle-agent.yml
-[dozzle-agent-image]: https://img.shields.io/badge/dynamic/regex?url=https%3A%2F%2Fraw.githubusercontent.com%2FFosten%2Fdocker-swarm-stacks%2Fmain%2Fstacks%2Fdozzle-agent.yml&search=%28%3Fm%29%5E%20%20image%3A%20%28.%2B%29%3A%28%5B%5E%3A%20%5D%2B%29%24&replace=%241&label=&color=blue&style=flat-square
+[dozzle-agent-image]: https://img.shields.io/badge/dynamic/regex?url=https%3A%2F%2Fraw.githubusercontent.com%2FFosten%2Fdocker-swarm-stacks%2Fmain%2Fstacks%2Fdozzle-agent.yml&search=%28%3Fm%29%5E%5Cs%2Aimage%3A%5Cs%2A%28%5B%5E%3A%5Cs%5D%2B%29%3A%28%5B%5E%3A%5Cs%5D%2B%29&replace=%241&label=&color=blue&style=flat-square
 [dozzle-agent-repo]: https://hub.docker.com/r/amir20/dozzle
-[dozzle-agent-tag]: https://img.shields.io/badge/dynamic/regex?url=https%3A%2F%2Fraw.githubusercontent.com%2FFosten%2Fdocker-swarm-stacks%2Fmain%2Fstacks%2Fdozzle-agent.yml&search=%28%3Fm%29%5E%20%20image%3A%20%28.%2B%29%3A%28%5B%5E%3A%20%5D%2B%29%24&replace=%242&label=&color=green&style=flat-square
+[dozzle-agent-tag]: https://img.shields.io/badge/dynamic/regex?url=https%3A%2F%2Fraw.githubusercontent.com%2FFosten%2Fdocker-swarm-stacks%2Fmain%2Fstacks%2Fdozzle-agent.yml&search=%28%3Fm%29%5E%5Cs%2Aimage%3A%5Cs%2A%28%5B%5E%3A%5Cs%5D%2B%29%3A%28%5B%5E%3A%5Cs%5D%2B%29&replace=%242&label=&color=green&style=flat-square
 [dozzle-agent-tags]: https://hub.docker.com/r/amir20/dozzle/tags
 [dozzle-agent-version]: https://img.shields.io/github/v/release/amir20/dozzle
 [dozzle-agent-date]: https://img.shields.io/github/release-date/amir20/dozzle

@@ -15,6 +15,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+- Configure Portainer, WUD, and Dozzle to connect to remote cloud Swarm via Tailscale [fosten]
 - Add docker-swarm-proxy and dozzle-agent [fosten]
 - Use wud.tag.include to filter llama-cpp and matomo notifications [fosten]
 - Set WUD_WATCHER_SWARM to disable WUD_WATCHER_DOCKER, add more WUD_TRIGGER_APPRISE env vars [fosten]
