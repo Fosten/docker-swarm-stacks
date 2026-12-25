@@ -15,6 +15,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+- Set WUD_WATCHER_SWARM to disable WUD_WATCHER_DOCKER, add more WUD_TRIGGER_APPRISE env vars [fosten]
 - Pin llama-cpp to image tag server-v1.2.0 [fosten]
 - Disable cloud workflows on push if local workflow exists [fosten]
 - Refactor netdata to support multi-environment deployments [fosten]
