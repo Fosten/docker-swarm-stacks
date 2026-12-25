@@ -16,6 +16,7 @@ services:
         constraints:
           - node.labels.type == proxy13
       labels:
+        - 'wud.tag.include=^10\.11\.5$$'
         - traefik.enable=true
         # SERVICES: Main
         - traefik.http.services.matomo.loadbalancer.server.port=80

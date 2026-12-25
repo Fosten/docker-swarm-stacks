@@ -45,6 +45,7 @@ services:
         constraints:
           - node.labels.type == ${STACK_PARAM}
       labels:
+        - 'wud.tag.include=^server-v\d+\.\d+\.\d+$$'
         - traefik.enable=false
       resources:
         limits:
