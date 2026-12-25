@@ -21,7 +21,9 @@ Database backup functionality is included. See the [Backup Guide](docs/BACKUP.md
 | [![Audiobookshelf][audiobookshelf-logo]][audiobookshelf-stack] | [![Image][audiobookshelf-image]][audiobookshelf-repo] | [![Tag][audiobookshelf-tag]][audiobookshelf-tags] | [![Version][audiobookshelf-version]][audiobookshelf-releases]<br>[![Release date][audiobookshelf-date]][audiobookshelf-releases] | [![Local][audiobookshelf-local]][audiobookshelf-workflow]<br>[![Deploy Date][audiobookshelf-local-deploy-date]][audiobookshelf-workflow] | ➖ |
 | [![Calibre-Web][calibre-web-logo]][calibre-web-stack] | [![Image][calibre-web-image]][calibre-web-repo] | [![Tag][calibre-web-tag]][calibre-web-tags] | [![Version][calibre-web-version]][calibre-web-releases]<br>[![Release date][calibre-web-date]][calibre-web-releases] | [![Local][calibre-web-local]][calibre-web-workflow]<br>[![Deploy Date][calibre-web-local-deploy-date]][calibre-web-workflow] | ➖ |
 | [![dnsmasq][dnsmasq-logo]][dnsmasq-stack] | [![Image][dnsmasq-image]][dnsmasq-repo] | [![Tag][dnsmasq-tag]][dnsmasq-tags] | [![Version][dnsmasq-version]][dnsmasq-releases] | [![Local][dnsmasq-local]][dnsmasq-workflow]<br>[![Deploy Date][dnsmasq-local-deploy-date]][dnsmasq-workflow] | ➖ |
+| [![Docker Socket Proxy][docker-socket-proxy-logo]][docker-socket-proxy-stack] | [![docker-socket-proxy-image]][docker-socket-proxy-repo] | [![Tag][docker-socket-proxy-tag]][docker-socket-proxy-tags] | [![Version][docker-socket-proxy-version]][docker-socket-proxy-releases] | [![Cloud][docker-socket-proxy-cloud]][docker-socket-proxy-workflow]<br>[![Deploy Date][docker-socket-proxy-cloud-deploy-date]][docker-socket-proxy-workflow] | ➖ |
 | [![Dozzle][dozzle-logo]][dozzle-stack] | [![Image][dozzle-image]][dozzle-repo] | [![Tag][dozzle-tag]][dozzle-tags] | [![Version][dozzle-version]][dozzle-releases]<br>[![Release date][dozzle-date]][dozzle-releases] | [![Cloud][dozzle-cloud]][dozzle-cloud-workflow]<br>[![Deploy Date][dozzle-cloud-deploy-date]][dozzle-cloud-workflow]<br>[![Local][dozzle-local]][dozzle-local-workflow]<br>[![Deploy Date][dozzle-local-deploy-date]][dozzle-local-workflow] | ➖ |
+| [![Dozzle Agent][dozzle-agent-logo]][dozzle-agent-stack] | [![dozzle-agent-image]][dozzle-agent-repo] | [![Tag][dozzle-agent-tag]][dozzle-agent-tags] | [![Version][dozzle-agent-version]][dozzle-agent-releases]<br>[![Release date][dozzle-agent-date]][dozzle-agent-releases] | [![Cloud][dozzle-agent-cloud]][dozzle-agent-workflow]<br>[![Deploy Date][dozzle-agent-cloud-deploy-date]][dozzle-agent-workflow] | ➖ |
 | [![EtherCalc][ethercalc-logo]][ethercalc-stack] | [![Image][ethercalc-image]][ethercalc-repo]<br>[![Image][alpine-image]][alpine-repo] | [![Tag][ethercalc-tag]][ethercalc-tags]<br>[![Tag][alpine-tag]][alpine-tags] | [![Version][ethercalc-version]][ethercalc-releases]<br>[![Release date][ethercalc-date]][ethercalc-releases]<br>➖ | [![Cloud][ethercalc-cloud]][ethercalc-cloud-workflow]<br>[![Deploy Date][ethercalc-cloud-deploy-date]][ethercalc-cloud-workflow]<br>[![Local][ethercalc-local]][ethercalc-local-workflow]<br>[![Deploy Date][ethercalc-local-deploy-date]][ethercalc-local-workflow] | ➖ |
 | [![Etherpad][etherpad-logo]][etherpad-stack] | [![Image][etherpad-image]][etherpad-repo] | [![Tag][etherpad-tag]][etherpad-tags] | [![Version][etherpad-version]][etherpad-releases]<br>[![Release date][etherpad-date]][etherpad-releases] | [![Cloud][etherpad-cloud]][etherpad-cloud-workflow]<br>[![Deploy Date][etherpad-cloud-deploy-date]][etherpad-cloud-workflow]<br>[![Local][etherpad-local]][etherpad-local-workflow]<br>[![Deploy Date][etherpad-local-deploy-date]][etherpad-local-workflow] | [![PostgreSQL][postgresql-image]][postgresql-repo] |
 | [![Exim][exim-logo]][exim-stack] | [![Image][exim-image]][exim-repo] | [![Tag][exim-tag]][exim-tags] | ➖ | [![Cloud][exim-cloud]][exim-workflow]<br>[![Deploy Date][exim-cloud-deploy-date]][exim-workflow] | ➖ |
@@ -158,6 +160,19 @@ Database backup functionality is included. See the [Backup Guide](docs/BACKUP.md
 [dnsmasq-workflow]: https://github.com/Fosten/docker-swarm-stacks/actions/workflows/local-deploy-dnsmasq.yml
 [dnsmasq-local-deploy-date]: https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fapi.github.com%2Frepos%2FFosten%2Fdocker-swarm-stacks%2Factions%2Fworkflows%2Flocal-deploy-dnsmasq.yml%2Fruns%3Fstatus%3Dcompleted%26per_page%3D1&query=%24.workflow_runs%5B0%5D.run_started_at&label=&color=yellow
 
+<!-- DOCKER SOCKET PROXY -->
+[docker-socket-proxy-logo]: https://img.shields.io/badge/Docker_Socket_Proxy-API_gateway-2496ED?logo=docker&logoColor=white
+[docker-socket-proxy-stack]: https://github.com/Fosten/docker-swarm-stacks/blob/main/stacks/docker-socket-proxy.yml
+[docker-socket-proxy-image]: https://img.shields.io/badge/dynamic/regex?url=https%3A%2F%2Fraw.githubusercontent.com%2FFosten%2Fdocker-swarm-stacks%2Fmain%2Fstacks%2Fdocker-socket-proxy.yml&search=%28%3Fm%29%5E%20%20%20%20image%3A%20%28.%2B%29%3A%28%5B%5E%3A%20%5D%2B%29%24&replace=%241&label=&color=blue&style=flat-square
+[docker-socket-proxy-repo]: https://hub.docker.com/r/tecnativa/docker-socket-proxy
+[docker-socket-proxy-tag]: https://img.shields.io/badge/dynamic/regex?url=https%3A%2F%2Fraw.githubusercontent.com%2FFosten%2Fdocker-swarm-stacks%2Fmain%2Fstacks%2Fdocker-socket-proxy.yml&search=%28%3Fm%29%5E%20%20%20%20image%3A%20%28.%2B%29%3A%28%5B%5E%3A%20%5D%2B%29%24&replace=%242&label=&color=green&style=flat-square
+[docker-socket-proxy-tags]: https://hub.docker.com/r/tecnativa/docker-socket-proxy/tags
+[docker-socket-proxy-version]: https://img.shields.io/github/v/tag/tecnativa/docker-socket-proxy
+[docker-socket-proxy-releases]: https://github.com/Tecnativa/docker-socket-proxy/tags
+[docker-socket-proxy-cloud]: https://github.com/Fosten/docker-swarm-stacks/actions/workflows/cloud-deploy-docker-socket-proxy.yml/badge.svg
+[docker-socket-proxy-workflow]: https://github.com/Fosten/docker-swarm-stacks/actions/workflows/cloud-deploy-docker-socket-proxy.yml
+[docker-socket-proxy-cloud-deploy-date]: https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fapi.github.com%2Frepos%2FFosten%2Fdocker-swarm-stacks%2Factions%2Fworkflows%2Fcloud-deploy-docker-socket-proxy.yml%2Fruns%3Fstatus%3Dcompleted%26per_page%3D1&query=%24.workflow_runs%5B0%5D.run_started_at&label=&color=6F42C1
+
 <!-- DOZZLE -->
 [dozzle-logo]: https://img.shields.io/badge/Dozzle-Docker_logs-coral?logo=docker&logoColor=white
 [dozzle-stack]: https://github.com/Fosten/docker-swarm-stacks/blob/main/stacks/dozzle.yml
@@ -174,6 +189,20 @@ Database backup functionality is included. See the [Backup Guide](docs/BACKUP.md
 [dozzle-local]: https://github.com/Fosten/docker-swarm-stacks/actions/workflows/local-deploy-dozzle.yml/badge.svg
 [dozzle-local-workflow]: https://github.com/Fosten/docker-swarm-stacks/actions/workflows/local-deploy-dozzle.yml
 [dozzle-local-deploy-date]: https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fapi.github.com%2Frepos%2FFosten%2Fdocker-swarm-stacks%2Factions%2Fworkflows%2Flocal-deploy-dozzle.yml%2Fruns%3Fstatus%3Dcompleted%26per_page%3D1&query=%24.workflow_runs%5B0%5D.run_started_at&label=&color=yellow
+
+<!-- DOZZLE AGENT -->
+[dozzle-agent-logo]: https://img.shields.io/badge/Dozzle_Agent-log_shipper-F39C12?logo=docker&logoColor=white
+[dozzle-agent-stack]: https://github.com/Fosten/docker-swarm-stacks/blob/main/stacks/dozzle-agent.yml
+[dozzle-agent-image]: https://img.shields.io/badge/dynamic/regex?url=https%3A%2F%2Fraw.githubusercontent.com%2FFosten%2Fdocker-swarm-stacks%2Fmain%2Fstacks%2Fdozzle-agent.yml&search=%28%3Fm%29%5E%20%20image%3A%20%28.%2B%29%3A%28%5B%5E%3A%20%5D%2B%29%24&replace=%241&label=&color=blue&style=flat-square
+[dozzle-agent-repo]: https://hub.docker.com/r/amir20/dozzle
+[dozzle-agent-tag]: https://img.shields.io/badge/dynamic/regex?url=https%3A%2F%2Fraw.githubusercontent.com%2FFosten%2Fdocker-swarm-stacks%2Fmain%2Fstacks%2Fdozzle-agent.yml&search=%28%3Fm%29%5E%20%20image%3A%20%28.%2B%29%3A%28%5B%5E%3A%20%5D%2B%29%24&replace=%242&label=&color=green&style=flat-square
+[dozzle-agent-tags]: https://hub.docker.com/r/amir20/dozzle/tags
+[dozzle-agent-version]: https://img.shields.io/github/v/release/amir20/dozzle
+[dozzle-agent-date]: https://img.shields.io/github/release-date/amir20/dozzle
+[dozzle-agent-releases]: https://github.com/amir20/dozzle/releases
+[dozzle-agent-cloud]: https://github.com/Fosten/docker-swarm-stacks/actions/workflows/cloud-deploy-dozzle-agent.yml/badge.svg
+[dozzle-agent-workflow]: https://github.com/Fosten/docker-swarm-stacks/actions/workflows/cloud-deploy-dozzle-agent.yml
+[dozzle-agent-cloud-deploy-date]: https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fapi.github.com%2Frepos%2FFosten%2Fdocker-swarm-stacks%2Factions%2Fworkflows%2Fcloud-deploy-dozzle-agent.yml%2Fruns%3Fstatus%3Dcompleted%26per_page%3D1&query=%24.workflow_runs%5B0%5D.run_started_at&label=&color=6F42C1
 
 <!-- ETHERCALC -->
 [ethercalc-logo]: https://img.shields.io/badge/EtherCalc-spreadsheets-coral?logo=ethercalc&logoColor=white
