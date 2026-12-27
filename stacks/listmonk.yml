@@ -22,15 +22,14 @@ services:
       replicas: 1
       placement:
         constraints:
-          - node.labels.type == dispatch13
+          - node.labels.type == ${STACK_PARAM}
       labels:
         - traefik.enable=true
-        # change the host here
         - traefik.http.routers.listmonk.rule=Host(`${LISTMONK_HOSTNAME}`)
         - traefik.http.services.listmonk.loadbalancer.server.port=9000
-        - traefik.http.routers.listmonk.entrypoints=https
-        - traefik.http.routers.listmonk.tls=true
-        - traefik.http.routers.listmonk.tls.certresolver=mydnschallenge
+        - traefik.http.routers.listmonk.entrypoints=${TRAEFIK_ENTRYPOINT}
+        - traefik.http.routers.listmonk.tls=${TRAEFIK_TLS_ENABLED}
+        - traefik.http.routers.listmonk.tls.certresolver=${TRAEFIK_RESOLVER_NAME}
 
 networks:
   traefik-public:
