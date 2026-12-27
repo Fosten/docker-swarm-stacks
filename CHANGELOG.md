@@ -15,6 +15,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+- Set docker-socker-proxy DISTRIBUTION env var [fosten]
 - Refactor Listmonk to support cloud deployments [fosten]
 - Refactor Matomo to support cloud deployments [fosten]
 - Refactor Jenkins to support local deployments [fosten]
