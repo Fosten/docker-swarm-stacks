@@ -527,9 +527,9 @@ Database backup functionality is included. See the [Backup Guide](docs/BACKUP.md
 [keycloak-version]: https://img.shields.io/github/v/release/keycloak/keycloak
 [keycloak-date]: https://img.shields.io/github/release-date/keycloak/keycloak?display_date=published_at
 [keycloak-releases]: https://github.com/keycloak/keycloak/releases
-[keycloak-cloud]: https://github.com/Fosten/docker-swarm-stacks/actions/workflows/deploy-keycloak.yml/badge.svg
-[keycloak-workflow]: https://github.com/Fosten/docker-swarm-stacks/actions/workflows/deploy-keycloak.yml
-[keycloak-cloud-deploy-date]: https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fapi.github.com%2Frepos%2FFosten%2Fdocker-swarm-stacks%2Factions%2Fworkflows%2Fdeploy-keycloak.yml%2Fruns%3Fstatus%3Dcompleted%26per_page%3D1&query=%24.workflow_runs%5B0%5D.run_started_at&label=&color=6F42C1
+[keycloak-cloud]: https://github.com/Fosten/docker-swarm-stacks/actions/workflows/cloud-deploy-keycloak.yml/badge.svg
+[keycloak-workflow]: https://github.com/Fosten/docker-swarm-stacks/actions/workflows/cloud-deploy-keycloak.yml
+[keycloak-cloud-deploy-date]: https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fapi.github.com%2Frepos%2FFosten%2Fdocker-swarm-stacks%2Factions%2Fworkflows%2Fcloud-deploy-keycloak.yml%2Fruns%3Fstatus%3Dcompleted%26per_page%3D1&query=%24.workflow_runs%5B0%5D.run_started_at&label=&color=6F42C1
 
 <!-- KIWIX -->
 [kiwix-logo]: https://img.shields.io/badge/Kiwix-offline_content-coral?logo=kiwix&logoColor=white

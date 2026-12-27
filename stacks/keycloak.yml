@@ -1,5 +1,3 @@
-version: '3.9'
-
 services:
   keycloak:
     image: quay.io/keycloak/keycloak:26.8
@@ -24,6 +22,8 @@ services:
       KC_DB_URL: ${KC_DB_URL}
       KC_DB_USERNAME: ${KC_POSTGRES_USER}
       KC_DB_PASSWORD: ${KC_POSTGRES_PASSWORD}
+      KC_CACHE: local
+      JAVA_OPTS_KC_HEAP: "-Xms64m -Xmx192m"
     volumes:
       - ${HOME}/keycloak/providers:/opt/keycloak/providers
       - ${HOME}/keycloak/themes:/opt/keycloak/themes
@@ -31,14 +31,14 @@ services:
       replicas: 1
       placement:
         constraints:
-          - node.labels.type == dispatch13
+          - node.labels.type == ${STACK_PARAM}
       labels:
         - traefik.enable=true
         - traefik.http.routers.keycloak.rule=Host(`${KC_HOSTNAME}`)
         - traefik.http.services.keycloak.loadbalancer.server.port=8080
-        - traefik.http.routers.keycloak.entrypoints=https
-        - traefik.http.routers.keycloak.tls=true
-        - traefik.http.routers.keycloak.tls.certresolver=mydnschallenge
+        - traefik.http.routers.keycloak.entrypoints=${TRAEFIK_ENTRYPOINT}
+        - traefik.http.routers.keycloak.tls=${TRAEFIK_TLS_ENABLED}
+        - traefik.http.routers.keycloak.tls.certresolver=${TRAEFIK_RESOLVER_NAME}
 
 networks:
   traefik-public:

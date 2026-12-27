@@ -15,6 +15,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+- Set Keycloak KC_CACHE and JAVA_OPTS_KC_HEAP env vars [fosten]
 - Configure Portainer, WUD, and Dozzle to connect to remote cloud Swarm via Tailscale [fosten]
 - Add docker-swarm-proxy and dozzle-agent [fosten]
 - Use wud.tag.include to filter llama-cpp and matomo notifications [fosten]
