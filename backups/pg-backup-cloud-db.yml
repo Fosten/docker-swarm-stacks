@@ -1,6 +1,6 @@
 services:
   backup-cloud-db:
-    image: alpine:3.21
+    image: alpine:3
     entrypoint: ["/bin/sh", "-c"]
     command:
       - |

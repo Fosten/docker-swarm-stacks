@@ -31,7 +31,7 @@ jobs:
           remote_user: ${{ secrets.DEPLOY_USER }}
           remote_private_key: ${{ secrets.DEPLOY_SSH }}
           stack_file: backups/pg-backup-cloud-db.yml
-          stack_name: pg-backup-cloud
+          stack_name: pg-backup-cloud-db
           stack_param: ${{ secrets.OBSERV_NODE_LABEL }}
           env_file: ${{ secrets.ENV_FILE }}
           deploy_timeout: 480
