@@ -504,9 +504,9 @@ Database backup functionality is included. See the [Backup Guide](docs/BACKUP.md
 [jenkins-version]: https://img.shields.io/github/v/release/jenkinsci/jenkins
 [jenkins-date]: https://img.shields.io/github/release-date/jenkinsci/jenkins?display_date=published_at
 [jenkins-releases]: https://github.com/jenkinsci/jenkins/releases
-[jenkins-cloud]: https://github.com/Fosten/docker-swarm-stacks/actions/workflows/deploy-jenkins.yml/badge.svg
-[jenkins-workflow]: https://github.com/Fosten/docker-swarm-stacks/actions/workflows/deploy-jenkins.yml
-[jenkins-cloud-deploy-date]: https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fapi.github.com%2Frepos%2FFosten%2Fdocker-swarm-stacks%2Factions%2Fworkflows%2Fdeploy-jenkins.yml%2Fruns%3Fstatus%3Dcompleted%26per_page%3D1&query=%24.workflow_runs%5B0%5D.run_started_at&label=&color=6F42C1
+[jenkins-cloud]: https://github.com/Fosten/docker-swarm-stacks/actions/workflows/local-deploy-jenkins.yml/badge.svg
+[jenkins-workflow]: https://github.com/Fosten/docker-swarm-stacks/actions/workflows/local-deploy-jenkins.yml
+[jenkins-cloud-deploy-date]: https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fapi.github.com%2Frepos%2FFosten%2Fdocker-swarm-stacks%2Factions%2Fworkflows%2Flocal-deploy-jenkins.yml%2Fruns%3Fstatus%3Dcompleted%26per_page%3D1&query=%24.workflow_runs%5B0%5D.run_started_at&label=&color=6F42C1
 
 <!-- JENKINS SSH AGENT -->
 [jenkins-ssh-image]: https://img.shields.io/badge/dynamic/regex?url=https%3A%2F%2Fraw.githubusercontent.com%2FFosten%2Fdocker-swarm-stacks%2Fmain%2Fstacks%2Fjenkins.yml&search=%28%3Fm%29%5E%20%20agent%3A%5B%5Cs%5CS%5D%2A%3F%5Cn%20%20%20%20image%3A%20%28%5B%5E%3A%5Cn%5D%2B%29%3A%5B%5E%5Cn%5D%2B&replace=%241&label=&color=blue&style=flat-square
@@ -634,9 +634,9 @@ Database backup functionality is included. See the [Backup Guide](docs/BACKUP.md
 [matomo-version]: https://img.shields.io/github/v/release/matomo-org/matomo
 [matomo-date]: https://img.shields.io/github/release-date/matomo-org/matomo?display_date=published_at
 [matomo-releases]: https://github.com/matomo-org/matomo/releases
-[matomo-cloud]: https://github.com/Fosten/docker-swarm-stacks/actions/workflows/deploy-matomo.yml/badge.svg
-[matomo-workflow]: https://github.com/Fosten/docker-swarm-stacks/actions/workflows/deploy-matomo.yml
-[matomo-cloud-deploy-date]: https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fapi.github.com%2Frepos%2FFosten%2Fdocker-swarm-stacks%2Factions%2Fworkflows%2Fdeploy-matomo.yml%2Fruns%3Fstatus%3Dcompleted%26per_page%3D1&query=%24.workflow_runs%5B0%5D.run_started_at&label=&color=6F42C1
+[matomo-cloud]: https://github.com/Fosten/docker-swarm-stacks/actions/workflows/cloud-deploy-matomo.yml/badge.svg
+[matomo-workflow]: https://github.com/Fosten/docker-swarm-stacks/actions/workflows/cloud-deploy-matomo.yml
+[matomo-cloud-deploy-date]: https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fapi.github.com%2Frepos%2FFosten%2Fdocker-swarm-stacks%2Factions%2Fworkflows%2Fcloud-deploy-matomo.yml%2Fruns%3Fstatus%3Dcompleted%26per_page%3D1&query=%24.workflow_runs%5B0%5D.run_started_at&label=&color=6F42C1
 
 <!-- MINIO -->
 [minio-image]: https://img.shields.io/badge/dynamic/regex?url=https%3A%2F%2Fraw.githubusercontent.com%2FFosten%2Fdocker-swarm-stacks%2Fmain%2Fstacks%2Frxresume.yml&search=%28%3Fm%29%5E%20%20minio%3A%5B%5Cs%5CS%5D%2A%3F%5Cn%20%20%20%20image%3A%20%28%5B%5E%3A%5Cn%5D%2B%29%3A%5B%5E%5Cn%5D%2B&replace=%241&label=&color=blue&style=flat-square
