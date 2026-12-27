@@ -14,7 +14,7 @@ services:
       replicas: 1
       placement:
         constraints:
-          - node.labels.type == proxy13
+          - node.labels.type == ${STACK_PARAM}
       labels:
         - 'wud.tag.include=^10\.11\.5$$'
         - traefik.enable=true
@@ -22,15 +22,15 @@ services:
         - traefik.http.services.matomo.loadbalancer.server.port=80
         # HOSTS: Main
         - traefik.http.routers.matomo.rule=(Host(`${MATOMO_HOSTNAME_1}`) || Host(`${MATOMO_HOSTNAME_2}`) || Host(`${MATOMO_HOSTNAME_3}`))
-        - traefik.http.routers.matomo.entrypoints=https
-        - traefik.http.routers.matomo.tls=true
-        - traefik.http.routers.matomo.tls.certresolver=mydnschallenge
+        - traefik.http.routers.matomo.entrypoints=${TRAEFIK_ENTRYPOINT}
+        - traefik.http.routers.matomo.tls=${TRAEFIK_TLS_ENABLED}
+        - traefik.http.routers.matomo.tls.certresolver=${TRAEFIK_RESOLVER_NAME}
         - traefik.http.routers.matomo.service=matomo
         # HOSTS: Main
         - traefik.http.routers.matomo-blockpath.rule=(Host(`${MATOMO_HOSTNAME_1}`) || Host(`${MATOMO_HOSTNAME_2}`) || Host(`${MATOMO_HOSTNAME_3}`)) && (PathPrefix(`/.git`) || PathPrefix(`/core`) || PathPrefix(`/config`) || PathPrefix(`/lang`) || PathPrefix(`/tmp`))
-        - traefik.http.routers.matomo-blockpath.entrypoints=https
-        - traefik.http.routers.matomo-blockpath.tls=true
-        - traefik.http.routers.matomo-blockpath.tls.certresolver=mydnschallenge
+        - traefik.http.routers.matomo-blockpath.entrypoints=${TRAEFIK_ENTRYPOINT}
+        - traefik.http.routers.matomo-blockpath.tls=${TRAEFIK_TLS_ENABLED}
+        - traefik.http.routers.matomo-blockpath.tls.certresolver=${TRAEFIK_RESOLVER_NAME}
         - traefik.http.routers.matomo-blockpath.service=noop@internal
 
   matomo-db:
@@ -48,7 +48,7 @@ services:
       replicas: 1
       placement:
         constraints:
-          - node.labels.type == proxy13
+          - node.labels.type == ${STACK_PARAM}
       labels:
         - traefik.enable=false
 
