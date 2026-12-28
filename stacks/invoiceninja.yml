@@ -2,7 +2,7 @@ services:
   invoiceninja:
     image: invoiceninja/invoiceninja-debian:5
     networks:
-      - traefik-invoiceninja
+      - invoiceninja-net
     volumes:
       - ${HOME}/invoiceninja/public:/var/www/html/public
       - ${HOME}/invoiceninja/storage:/var/www/html/storage
@@ -42,7 +42,8 @@ services:
   invoiceninja-mariadb:
     image: mariadb:11.8.2
     networks:
-      - traefik-invoiceninja
+      - invoiceninja-net
+      - mariadb-backup-net
     environment:
       MARIADB_ROOT_PASSWORD: ${INVOICENINJA_MARIADB_ROOT_PASSWORD}
       MARIADB_DATABASE: ${INVOICENINJA_MARIADB_DATABASE}
@@ -66,7 +67,7 @@ services:
       - ${HOME}/invoiceninja/storage:/var/www/html/storage:ro
     networks:
       - traefik-public
-      - traefik-invoiceninja
+      - invoiceninja-net
     deploy:
       replicas: 1
       placement:
@@ -83,7 +84,7 @@ services:
   invoiceninja-redis:
     image: redis:8.0.3
     networks:
-      - traefik-invoiceninja
+      - invoiceninja-net
     volumes:
       - ${HOME}/invoiceninja/redis:/data
     deploy:
@@ -100,5 +101,7 @@ volumes:
 networks:
   traefik-public:
     external: true
-  traefik-invoiceninja:
+  invoiceninja-net:
     driver: overlay
+  mariadb-backup-net:
+    external: true

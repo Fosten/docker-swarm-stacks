@@ -37,11 +37,12 @@ services:
     image: mariadb:10.11.5
     networks:
       - matomo-net
+      - mariadb-backup-net
     environment:
-      MARIADB_ROOT_PASSWORD: ${MARIADB_ROOT_PASSWORD}
-      MARIADB_DATABASE: ${MARIADB_DATABASE}
-      MARIADB_USER: ${MARIADB_USER}
-      MARIADB_PASSWORD: ${MARIADB_PASSWORD}
+      MARIADB_ROOT_PASSWORD: ${MATOMO_MARIADB_ROOT_PASSWORD}
+      MARIADB_DATABASE: ${MATOMO_MARIADB_DATABASE}
+      MARIADB_USER: ${MATOMO_MARIADB_USER}
+      MARIADB_PASSWORD: ${MATOMO_MARIADB_PASSWORD}
     volumes:
       - matomo-data:/var/lib/mysql
     deploy:
@@ -60,3 +61,5 @@ networks:
     external: true
   matomo-net:
     driver: overlay
+  mariadb-backup-net:
+    external: true

@@ -6,7 +6,7 @@ services:
     command: [sh, -c, "echo 'Sleep for 10 sec to wait for mariadb to come up...' && sleep 10 && /startup.sh"]
     networks:
       - traefik-public
-      - traefik-snipe-it
+      - snipe-it-net
     environment:
       TZ: ${SNIPEIT_TZ}
       APP_URL: ${SNIPEIT_PROTOCOL}://${SNIPEIT_HOSTNAME}
@@ -49,7 +49,8 @@ services:
   snipe-it-mariadb:
     image: mariadb:12.1.2
     networks:
-      - traefik-snipe-it
+      - snipe-it-net
+      - mariadb-backup-net
     environment:
       TZ: ${SNIPEIT_TZ}
       MARIADB_ROOT_PASSWORD: ${SNIPEIT_MARIADB_ROOT_PASSWORD}
@@ -72,5 +73,7 @@ volumes:
 networks:
   traefik-public:
     external: true
-  traefik-snipe-it:
+  snipe-it-net:
     driver: overlay
+  mariadb-backup-net:
+    external: true

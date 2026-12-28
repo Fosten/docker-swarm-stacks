@@ -1,11 +1,11 @@
 name: Cloud Deploy Mixpost CD
 
 on:
-  push:
-    branches:
-      - main
-    paths:
-      - "stacks/mixpost.yml"
+#  push:
+#    branches:
+#      - main
+#    paths:
+#      - "stacks/mixpost.yml"
   workflow_dispatch:
 
 jobs:

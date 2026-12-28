@@ -15,6 +15,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+- Standardize env vars _MARIADB, enable mariadb-backup-net, invoiceninja-net, mixpost-net, snipe-it-net [fosten]
 - Bump backup service alpine tag from 3.21 to 3 [fosten]
 - Set docker-socker-proxy DISTRIBUTION env var [fosten]
 - Refactor Listmonk to support cloud deployments [fosten]

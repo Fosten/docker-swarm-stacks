@@ -29,7 +29,7 @@ services:
       - ${HOME}/mixpost/logs:/var/www/html/storage/logs
     networks:
       - traefik-public
-      - traefik-mixpost
+      - mixpost-net
     deploy:
       replicas: 1
       placement:
@@ -55,14 +55,15 @@ services:
   mixpost-db:
     image: mariadb:13.0.2
     environment:
-      MARIADB_ROOT_PASSWORD: ${MIXPOST_DB_ROOT_PASSWORD}
-      MARIADB_DATABASE: ${MIXPOST_DB_DATABASE}
-      MARIADB_USER: ${MIXPOST_DB_USERNAME}
-      MARIADB_PASSWORD: ${MIXPOST_DB_PASSWORD}
+      MARIADB_ROOT_PASSWORD: ${MIXPOST_MARIADB_ROOT_PASSWORD}
+      MARIADB_DATABASE: ${MIXPOST_MARIADB_DATABASE}
+      MARIADB_USER: ${MIXPOST_MARIADB_USERNAME}
+      MARIADB_PASSWORD: ${MIXPOST_MARIADB_PASSWORD}
     volumes:
       - mixpost-data:/var/lib/mysql
     networks:
-      - traefik-mixpost
+      - mixpost-net
+      - mariadb-backup-net
     healthcheck:
       test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
       retries: 3
@@ -82,7 +83,7 @@ services:
     volumes:
       - mixpost-redis:/data
     networks:
-      - traefik-mixpost
+      - mixpost-net
     healthcheck:
       test: ["CMD", "redis-cli", "ping"]
       retries: 3
@@ -102,5 +103,7 @@ volumes:
 networks:
   traefik-public:
     external: true
-  traefik-mixpost:
+  mixpost-net:
     driver: overlay
+  mariadb-backup-net:
+    external: true
