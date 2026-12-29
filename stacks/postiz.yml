@@ -1,5 +1,3 @@
-version: '3.9'
-
 services:
   postiz:
     image: ghcr.io/gitroomhq/postiz-app:latest

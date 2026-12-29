@@ -1,11 +1,11 @@
 name: Cloud Deploy Stirling-PDF CD
 
 on:
-  push:
-    branches:
-      - main
-    paths:
-      - "stacks/tirling-pdf.yml"
+#  push:
+#    branches:
+#      - main
+#    paths:
+#      - "stacks/stirling-pdf.yml"
   workflow_dispatch:
 
 jobs:

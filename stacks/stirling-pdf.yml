@@ -1,28 +1,29 @@
-version: '3.9'
-
 services:
   stirling-pdf:
     image: stirlingtools/stirling-pdf:latest
     networks:
-      - tailscale-public
-    ports:
-      - ${STIRLING_EXTERNAL_PORT}:${STIRLING_SERVER_PORT}
+      - traefik-public
     environment:
       SERVER_PORT: ${STIRLING_SERVER_PORT}
+      JAVA_TOOL_OPTIONS: "-Xmx768m -Xms256m -XX:MaxMetaspaceSize=256m"
+    labels:
+      - tsdproxy.enable=${STIRLING_TSDPROXY_ENABLE:-false}
+      - tsdproxy.name=pdf
+      - tsdproxy.port.1=443/https:80/http
+      - tsdproxy.ephemeral=true
+      - tsdproxy.autodetect=false
     deploy:
       replicas: 1
       placement:
         constraints:
           - node.labels.type == ${STACK_PARAM}
       labels:
-        - traefik.enable=false
-        - tsdproxy.enable=true
-        - tsdproxy.name=pdf
-        - tsdproxy.port.1=${STIRLING_SERVER_PORT}/http->http://${STIRLING_PDF_HOSTNAME}:${STIRLING_EXTERNAL_PORT}
-        - tsdproxy.scheme=http
-        - tsdproxy.tlsvalidate=false
-        - tsdproxy.ephemeral=true
-        - tsdproxy.autodetect=false
+        - traefik.enable=true
+        - traefik.http.routers.stirlingpdf.rule=Host(`${STIRLING_PDF_HOSTNAME}`)
+        - traefik.http.services.stirlingpdf.loadbalancer.server.port=${STIRLING_SERVER_PORT}
+        - traefik.http.routers.stirlingpdf.entrypoints=${TRAEFIK_ENTRYPOINT}
+        - traefik.http.routers.stirlingpdf.tls=${TRAEFIK_TLS_ENABLED}
+        - traefik.http.routers.stirlingpdf.tls.certresolver=${TRAEFIK_RESOLVER_NAME}
     healthcheck:
       test: ["CMD-SHELL", "curl -fs --max-time 10 http://localhost:${STIRLING_SERVER_PORT}${SYSTEM_ROOTURIPATH:-''}/api/v1/info/status || exit 1"]
       interval: 30s
@@ -31,5 +32,5 @@ services:
       retries: 5
 
 networks:
-  tailscale-public:
+  traefik-public:
     external: true

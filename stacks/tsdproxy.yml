@@ -1,35 +1,62 @@
-version: '3.9'
-
 services:
   tsdproxy:
     image: almeidapaulopt/tsdproxy:2
     networks:
       - traefik-public
-      - tailscale-public
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
       - ${HOME}/tsdproxy/data:/data
       - ${HOME}/tsdproxy/config:/config
-    environment:
-      TSDPROXY_AUTHKEY: ${TSDPROXY_AUTHKEY}
-      TSDPROXY_HOSTNAME: ${TSDPROXY_HOSTNAME}
-      DOCKER_HOST: unix:///var/run/docker.sock
     deploy:
       replicas: 1
       placement:
         constraints:
-          - node.labels.type == happyapp
+          - node.labels.type == ${STACK_PARAM}
       labels:
         - traefik.enable=true
-        - traefik.http.routers.tsdproxy.rule=Host(`${TSDPROXY_FQDN}`)
-        - traefik.http.routers.tsdproxy.entrypoints=https
-        - traefik.http.routers.tsdproxy.service=tsdproxy
-        - traefik.http.routers.tsdproxy.tls.certresolver=mydnschallenge
+        - traefik.http.routers.tsdproxy.rule=Host(`${TSDPROXY_HOSTNAME}`)
         - traefik.http.services.tsdproxy.loadbalancer.server.port=8080
+        - traefik.http.routers.tsdproxy.entrypoints=${TRAEFIK_ENTRYPOINT}
+        - traefik.http.routers.tsdproxy.tls=${TRAEFIK_TLS_ENABLED}
+        - traefik.http.routers.tsdproxy.tls.certresolver=${TRAEFIK_RESOLVER_NAME}
         - traefik.http.routers.tsdproxy.middlewares=keycloakopenid-trusted-client
+
+  tsdproxy-init:
+    image: alpine:3
+    volumes:
+      - ${HOME}/tsdproxy/config:/config
+    environment:
+      TSDPROXY_AUTHKEY: ${TSDPROXY_AUTHKEY}
+    command:
+      - /bin/sh
+      - -c
+      - |
+        cat <<EOF > /config/tsdproxy.yaml
+        defaultProxyProvider: default
+        docker:
+          local:
+            host: unix:///var/run/docker.sock
+            targetHostname: traefik
+            tryDockerInternalNetwork: false
+        tailscale:
+          providers:
+            default:
+              authKey: $${TSDPROXY_AUTHKEY}
+          dataDir: /data/
+        http:
+          hostname: 0.0.0.0
+          port: 8080
+        EOF
+    deploy:
+      replicas: 1
+      restart_policy:
+        condition: on-failure
+      placement:
+        constraints:
+          - node.labels.type == ${STACK_PARAM}
+      labels:
+        - traefik.enable=false
 
 networks:
   traefik-public:
-    external: true
-  tailscale-public:
     external: true

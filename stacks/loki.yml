@@ -17,6 +17,7 @@ services:
         constraints:
           - node.labels.type == ${STACK_PARAM}
       labels:
+        # No UI, for remote connections to Grafana only
         - traefik.enable=true
         - traefik.http.routers.loki.rule=Host(`${LOKI_HOSTNAME}`)
         - traefik.http.services.loki.loadbalancer.server.port=3100
