@@ -17,7 +17,7 @@ Database backup functionality is included. See the [Backup Guide](docs/BACKUP.md
 | Project | Image | Tag | GitHub Version | Deployment | Database |
 |:---:|:---:|:---:|:---:|:---:|:---:|
 | [![Actual Budget][actual-logo]][actual-stack] | [![Image][actual-image]][actual-repo] | [![Tag][actual-tag]][actual-tags] | [![Version][actual-version]][actual-releases]<br>[![Release date][actual-date]][actual-releases] | [![Cloud][actual-cloud]][actual-cloud-workflow]<br>[![Deploy Date][actual-cloud-deploy-date]][actual-cloud-workflow]<br>[![Local][actual-local]][actual-local-workflow]<br>[![Deploy Date][actual-local-deploy-date]][actual-local-workflow] | ➖ |
-| [![Apprise][apprise-logo]][apprise-stack] | [![Image][apprise-image]][apprise-repo] | [![Tag][apprise-tag]][apprise-tags] | [![Version][apprise-version]][apprise-releases]<br>[![Release date][apprise-date]][apprise-releases] | [![Cloud][apprise-cloud]][apprise-workflow]<br>[![Deploy Date][apprise-cloud-deploy-date]][apprise-workflow] | ➖ |
+| [![Apprise][apprise-logo]][apprise-stack] | [![Image][apprise-image]][apprise-repo] | [![Tag][apprise-tag]][apprise-tags] | [![Version][apprise-version]][apprise-releases]<br>[![Release date][apprise-date]][apprise-releases] | [![Cloud][apprise-cloud]][apprise-cloud-workflow]<br>[![Deploy Date][apprise-cloud-deploy-date]][apprise-cloud-workflow]<br>[![Local][apprise-local]][apprise-local-workflow]<br>[![Deploy Date][apprise-local-deploy-date]][apprise-local-workflow] | ➖ |
 | [![Audiobookshelf][audiobookshelf-logo]][audiobookshelf-stack] | [![Image][audiobookshelf-image]][audiobookshelf-repo] | [![Tag][audiobookshelf-tag]][audiobookshelf-tags] | [![Version][audiobookshelf-version]][audiobookshelf-releases]<br>[![Release date][audiobookshelf-date]][audiobookshelf-releases] | [![Local][audiobookshelf-local]][audiobookshelf-workflow]<br>[![Deploy Date][audiobookshelf-local-deploy-date]][audiobookshelf-workflow] | ➖ |
 | [![Calibre-Web][calibre-web-logo]][calibre-web-stack] | [![Image][calibre-web-image]][calibre-web-repo] | [![Tag][calibre-web-tag]][calibre-web-tags] | [![Version][calibre-web-version]][calibre-web-releases]<br>[![Release date][calibre-web-date]][calibre-web-releases] | [![Local][calibre-web-local]][calibre-web-workflow]<br>[![Deploy Date][calibre-web-local-deploy-date]][calibre-web-workflow] | ➖ |
 | [![dnsmasq][dnsmasq-logo]][dnsmasq-stack] | [![Image][dnsmasq-image]][dnsmasq-repo] | [![Tag][dnsmasq-tag]][dnsmasq-tags] | [![Version][dnsmasq-version]][dnsmasq-releases] | [![Local][dnsmasq-local]][dnsmasq-workflow]<br>[![Deploy Date][dnsmasq-local-deploy-date]][dnsmasq-workflow] | ➖ |
@@ -118,8 +118,11 @@ Database backup functionality is included. See the [Backup Guide](docs/BACKUP.md
 [apprise-date]: https://img.shields.io/github/release-date/caronc/apprise?display_date=published_at
 [apprise-releases]: https://github.com/caronc/apprise/releases
 [apprise-cloud]: https://github.com/Fosten/docker-swarm-stacks/actions/workflows/cloud-deploy-apprise.yml/badge.svg
-[apprise-workflow]: https://github.com/Fosten/docker-swarm-stacks/actions/workflows/cloud-deploy-apprise.yml
+[apprise-cloud-workflow]: https://github.com/Fosten/docker-swarm-stacks/actions/workflows/cloud-deploy-apprise.yml
 [apprise-cloud-deploy-date]: https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fapi.github.com%2Frepos%2FFosten%2Fdocker-swarm-stacks%2Factions%2Fworkflows%2Fcloud-deploy-apprise.yml%2Fruns%3Fstatus%3Dcompleted%26per_page%3D1&query=%24.workflow_runs%5B0%5D.run_started_at&label=&color=6F42C1
+[apprise-local]: https://github.com/Fosten/docker-swarm-stacks/actions/workflows/local-deploy-apprise.yml/badge.svg
+[apprise-local-workflow]: https://github.com/Fosten/docker-swarm-stacks/actions/workflows/local-deploy-apprise.yml
+[apprise-local-deploy-date]: https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fapi.github.com%2Frepos%2FFosten%2Fdocker-swarm-stacks%2Factions%2Fworkflows%2Flocal-deploy-apprise.yml%2Fruns%3Fstatus%3Dcompleted%26per_page%3D1&query=%24.workflow_runs%5B0%5D.run_started_at&label=&color=yellow
 
 <!-- AUDIOBOOKSHELF -->
 [audiobookshelf-logo]: https://img.shields.io/badge/Audiobookshelf-audiobooks-coral?logo=audiobookshelf&logoColor=white
