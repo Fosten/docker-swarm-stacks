@@ -106,6 +106,7 @@ services:
         constraints:
           - node.labels.type == ${STACK_PARAM}
       labels:
+        - 'wud.tag.include=^8$$'
         - traefik.enable=false
 
 networks:

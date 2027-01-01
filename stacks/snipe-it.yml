@@ -63,6 +63,7 @@ services:
         constraints:
           - node.labels.type == ${STACK_PARAM}
       labels:
+        - 'wud.tag.include=^12\.1\.2$$'
         - traefik.enable=false
 
 volumes:

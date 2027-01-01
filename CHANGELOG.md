@@ -15,6 +15,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+- Use wud.tag.include to filter notifications for mariadb, redis, valkey [fosten]
 - Refactor Apprise to support multi-environment deployments [fosten]
 - Enable paperless-net and ethercalc-net for Traefik [fosten]
 - Refactor Penpot to support multi-environment deployments [fosten]

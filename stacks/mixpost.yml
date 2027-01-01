@@ -75,6 +75,7 @@ services:
         constraints:
           - node.labels.type == ${STACK_PARAM}
       labels:
+        - 'wud.tag.include=^13\.0\.2$$'
         - traefik.enable=false
 
   mixpost-redis:
@@ -94,6 +95,7 @@ services:
         constraints:
           - node.labels.type == ${STACK_PARAM}
       labels:
+        - 'wud.tag.include=^8\.10\.2$$'
         - traefik.enable=false
 
 volumes:
