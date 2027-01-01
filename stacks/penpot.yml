@@ -1,11 +1,9 @@
-version: '3.9'
-
 services:
   penpot-frontend:
     image: penpotapp/frontend:latest
     networks:
       - traefik-public
-      - penpot
+      - penpot-net
     environment:
       PENPOT_PUBLIC_URI: https://${PENPOT_HOSTNAME}
       PENPOT_FLAGS: enable-login-with-oidc enable-oidc-registration
@@ -27,12 +25,12 @@ services:
         - traefik.http.services.penpot.loadbalancer.server.port=8080
         - traefik.http.routers.penpot.entrypoints=${TRAEFIK_ENTRYPOINT}
         - traefik.http.routers.penpot.tls=${TRAEFIK_TLS_ENABLED}
-        - traefik.http.routers.penpot.tls.certresolver=mydnschallenge
+        - traefik.http.routers.penpot.tls.certresolver=${TRAEFIK_RESOLVER_NAME}
 
   penpot-backend:
     image: penpotapp/backend:latest
     networks:
-      - penpot
+      - penpot-net
     environment:
       PENPOT_PUBLIC_URI: https://${PENPOT_HOSTNAME}
       PENPOT_SECRET_KEY: ${PENPOT_SECRET_KEY}
@@ -58,9 +56,9 @@ services:
         - traefik.enable=false
   
   penpot-admin-console:
-    image: penpotapp/admin-console:2.19
+    image: penpotapp/admin-console:latest
     networks:
-      - penpot
+      - penpot-net
     environment:
       PENPOT_PUBLIC_URI: https://${PENPOT_HOSTNAME}
       PENPOT_SECRET_KEY: ${PENPOT_SECRET_KEY}
@@ -84,7 +82,7 @@ services:
   penpot-exporter:
     image: penpotapp/exporter:latest
     networks:
-      - penpot
+      - penpot-net
     environment:
       PENPOT_PUBLIC_URI: https://${PENPOT_HOSTNAME}
       PENPOT_SECRET_KEY: ${PENPOT_SECRET_KEY}
@@ -101,7 +99,7 @@ services:
   penpot-valkey:
     image: valkey/valkey:8
     networks:
-      - penpot
+      - penpot-net
     deploy:
       replicas: 1
       placement:
@@ -113,5 +111,5 @@ services:
 networks:
   traefik-public:
     external: true
-  penpot:
+  penpot-net:
     driver: overlay

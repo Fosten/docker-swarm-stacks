@@ -15,6 +15,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+- Refactor Penpot to support multi-environment deployments [fosten]
 - Configure STIRLING_TSDPROXY_ENABLE and TAILNET_DOMAIN env vars, enable Tailscale to .homelab redirect [fosten]
 - Standardize env vars _MARIADB, enable mariadb-backup-net, invoiceninja-net, mixpost-net, snipe-it-net [fosten]
 - Bump backup service alpine tag from 3.21 to 3 [fosten]

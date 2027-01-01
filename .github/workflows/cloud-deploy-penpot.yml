@@ -1,11 +1,11 @@
 name: Cloud Deploy Penpot CD
 
 on:
-  push:
-    branches:
-      - main
-    paths:
-      - "stacks/penpot.yml"
+#  push:
+#    branches:
+#      - main
+#    paths:
+#      - "stacks/penpot.yml"
   workflow_dispatch:
 
 jobs:
