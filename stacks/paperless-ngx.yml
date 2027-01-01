@@ -3,7 +3,7 @@ services:
     image: paperlessngx/paperless-ngx:latest
     networks:
       - traefik-public
-      - traefik-paperless-ngx
+      - paperless-net
     environment:
       PAPERLESS_URL: ${PAPERLESS_PROTOCOL}://${PAPERLESS_NGX_HOSTNAME}
       PAPERLESS_ADMIN_USER: ${PAPERLESS_ADMIN_USER}
@@ -39,7 +39,7 @@ services:
   redis-paperless-ngx:
     image: redis:8.0.3
     networks:
-      - traefik-paperless-ngx
+      - paperless-net
     volumes:
       - ${HOME}/paperless-ngx/redis:/data
     deploy:
@@ -53,5 +53,5 @@ services:
 networks:
   traefik-public:
     external: true
-  traefik-paperless-ngx:
+  paperless-net:
     driver: overlay

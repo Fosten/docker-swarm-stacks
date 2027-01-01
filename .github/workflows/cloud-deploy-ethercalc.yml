@@ -1,11 +1,11 @@
 name: Cloud Deploy EtherCalc CD
 
 on:
-  push:
-    branches:
-      - main
-    paths:
-      - "stacks/ethercalc.yml"
+#  push:
+#    branches:
+#      - main
+#    paths:
+#      - "stacks/ethercalc.yml"
   workflow_dispatch:
 
 jobs:

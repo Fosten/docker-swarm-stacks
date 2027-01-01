@@ -40,4 +40,3 @@ networks:
     external: true
   dozzle-mesh:
     driver: overlay
-    attachable: true

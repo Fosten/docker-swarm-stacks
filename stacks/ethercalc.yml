@@ -3,7 +3,7 @@ services:
     image: audreyt/ethercalc:latest
     networks:
       - traefik-public
-      - traefik-ethercalc
+      - ethercalc-net
     environment:
       ETHERCALC_BASEPATH: https://${ETHERCALC_HOSTNAME}
       ETHERCALC_HOSTNAME: ${ETHERCALC_HOSTNAME}
@@ -39,7 +39,7 @@ services:
     image: alpine:3
     networks:
       - traefik-public
-      - traefik-ethercalc
+      - ethercalc-net
     environment:
       TZ: ${ETHERCALC_INDEXER_TZ}
     volumes:
@@ -91,6 +91,5 @@ services:
 networks:
   traefik-public:
     external: true
-  traefik-ethercalc:
+  ethercalc-net:
     driver: overlay
-    attachable: true
